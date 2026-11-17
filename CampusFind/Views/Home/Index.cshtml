@@ -1,0 +1,273 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+            <span class="brand-icon">
+                <i class="bi bi-search"></i>
+            </span>
+            CampusFind
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link active" asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#how-it-works">How It Works</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#recent-items">Recent Items</a>
+                </li>
+                <li class="nav-item ms-lg-3">
+                    <a class="btn btn-outline-custom" asp-controller="Account" asp-action="Login">Login</a>
+                </li>
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                    <a class="btn btn-primary-custom" asp-controller="Account" asp-action="Register">Get Started</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="hero-label">
+                    <i class="bi bi-mortarboard me-2"></i>
+                    Your Campus Lost & Found Platform
+                </span>
+
+                <h1>
+                    Lost Something on Campus?
+                    <span class="text-warning">Let's Find It.</span>
+                </h1>
+
+                <p>
+                    CampusFind connects students who have lost belongings
+                    with those who have found them. Search, report and
+                    reunite with your missing items through one simple platform.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-light btn-lg">
+                        <i class="bi bi-search me-2"></i>
+                        Find an Item
+                    </a>
+
+                    <a asp-controller="Account" asp-action="Register"
+                       class="btn btn-outline-light btn-lg">
+                        Report an Item
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+
+                <div class="mt-4">
+                    <small class="text-white-50">
+                        <i class="bi bi-shield-check me-2"></i>
+                        A centralized platform for your university community
+                    </small>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-visual text-center">
+                    <i class="bi bi-backpack3 hero-visual-icon"></i>
+                    <h4 class="text-white mt-3">
+                        Every Item Has a Way Home
+                    </h4>
+                    <p class="mb-0">
+                        Helping students reconnect with their belongings.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding" id="how-it-works">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-heading">How CampusFind Works</h2>
+            <p class="section-subtitle">
+                Recovering lost belongings has never been easier.
+                Follow three simple steps to get started.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <h5>1. Report an Item</h5>
+                    <p>
+                        Submit details about something you have lost
+                        or an item you have found on campus.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <h5>2. Search & Discover</h5>
+                    <p>
+                        Browse available reports and search for
+                        belongings using relevant item information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <h5>3. Reclaim Your Belongings</h5>
+                    <p>
+                        Submit a claim request and reconnect with
+                        your missing belongings.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-white" id="recent-items">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-heading">Recently Reported Items</h2>
+            <p class="section-subtitle">
+                A preview of items that have been reported by
+                students in the university community.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="item-card">
+                    <div class="item-image">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+                    <span class="status-badge">Found Item</span>
+                    <h5 class="mt-3">Black Wallet</h5>
+                    <p>Found near the university library.</p>
+                    <small class="text-muted">
+                        <i class="bi bi-geo-alt me-1"></i>
+                        University Library
+                    </small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="item-card">
+                    <div class="item-image">
+                        <i class="bi bi-headphones"></i>
+                    </div>
+                    <span class="status-badge"
+                          style="background:#FFF0D9;color:#A76816;">
+                        Lost Item
+                    </span>
+                    <h5 class="mt-3">Wireless Earbuds</h5>
+                    <p>Missing around the computer science block.</p>
+                    <small class="text-muted">
+                        <i class="bi bi-geo-alt me-1"></i>
+                        CS Department
+                    </small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="item-card">
+                    <div class="item-image">
+                        <i class="bi bi-journal-bookmark"></i>
+                    </div>
+                    <span class="status-badge">Found Item</span>
+                    <h5 class="mt-3">Notebook</h5>
+                    <p>A notebook was found in a classroom.</p>
+                    <small class="text-muted">
+                        <i class="bi bi-geo-alt me-1"></i>
+                        Academic Block
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary-custom">
+                Explore Items
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="cta-section text-center">
+            <h2 class="section-heading">
+                Be Part of a Helpful Campus Community
+            </h2>
+            <p class="text-muted mt-3">
+                Join CampusFind and help make lost belongings easier to recover.
+            </p>
+            <a asp-controller="Account" asp-action="Register"
+               class="btn btn-primary-custom mt-3">
+                Create Your Account
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h4 class="text-white">
+                    <i class="bi bi-search me-2"></i>
+                    CampusFind
+                </h4>
+                <p class="mt-3">
+                    A university-focused lost and found platform
+                    connecting students with their missing belongings.
+                </p>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="text-white">Quick Links</h6>
+                <p><a asp-controller="Home" asp-action="Index">Home</a></p>
+                <p><a asp-controller="Account" asp-action="Login">Login</a></p>
+                <p><a asp-controller="Account" asp-action="Register">Register</a></p>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="text-white">Our Purpose</h6>
+                <p>Report Lost Items</p>
+                <p>Report Found Items</p>
+                <p>Reconnect Belongings</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom text-center">
+            <small>
+                &copy; 2026 CampusFind. All Rights Reserved.
+            </small>
+        </div>
+    </div>
+</footer>
