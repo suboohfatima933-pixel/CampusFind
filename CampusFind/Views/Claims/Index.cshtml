@@ -1,0 +1,107 @@
+﻿@model IEnumerable<CampusFind.Models.ItemClaim>
+
+@{
+    ViewData["Title"] = "Manage Claims";
+}
+
+<div class="container py-5">
+    <div class="mb-4">
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 mb-3">
+            CAMPUSFIND
+        </span>
+        <h2 class="fw-bold">Manage Claims</h2>
+        <p class="text-muted">
+            Review ownership claims submitted for Found Item #@ViewBag.FoundItemId.
+        </p>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Claim ID</th>
+                                <th>Student ID</th>
+                                <th>Message</th>
+                                <th>Status</th>
+                                <th>Submitted</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var claim in Model)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">#@claim.ClaimId</td>
+                                    <td>
+                                        <span class="text-muted small">@claim.UserId</span>
+                                    </td>
+                                    <td>@claim.Message</td>
+                                    <td>
+                                        @if (claim.Status == "Approved")
+                                        {
+                                            <span class="badge bg-success">Approved</span>
+                                        }
+                                        else if (claim.Status == "Rejected")
+                                        {
+                                            <span class="badge bg-danger">Rejected</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">Pending</span>
+                                        }
+                                    </td>
+                                    <td>@claim.CreatedAt.ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        @if (claim.Status == "Pending")
+                                        {
+                                            <div class="d-flex gap-2">
+                                                <form asp-action="UpdateStatus" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="claimId" value="@claim.ClaimId" />
+                                                    <input type="hidden" name="foundItemId" value="@claim.FoundItemId" />
+                                                    <input type="hidden" name="status" value="Approved" />
+                                                    <button type="submit" class="btn btn-sm btn-success">
+                                                        Approve
+                                                    </button>
+                                                </form>
+
+                                                <form asp-action="UpdateStatus" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="claimId" value="@claim.ClaimId" />
+                                                    <input type="hidden" name="foundItemId" value="@claim.FoundItemId" />
+                                                    <input type="hidden" name="status" value="Rejected" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                        Reject
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">Reviewed</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body text-center py-5">
+                <h5 class="fw-semibold">No claims yet</h5>
+                <p class="text-muted mb-0">
+                    No students have submitted claims for this item.
+                </p>
+            </div>
+        </div>
+    }
+</div>

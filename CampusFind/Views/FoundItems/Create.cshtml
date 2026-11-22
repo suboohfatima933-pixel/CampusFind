@@ -1,0 +1,109 @@
+﻿@model CampusFind.Models.FoundItem
+
+@{
+    ViewData["Title"] = "Report Found Item";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+
+            <div class="mb-4">
+                <span class="badge bg-success-subtle text-success px-3 py-2 mb-3">
+                    CAMPUSFIND
+                </span>
+                <h2 class="fw-bold mb-2">Report a Found Item</h2>
+                <p class="text-muted mb-0">
+                    Help reunite lost belongings with their owners by sharing the details below.
+                </p>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-md-5">
+
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <h5 class="fw-semibold mb-4">Item Information</h5>
+
+                        <div class="mb-4">
+                            <label asp-for="ItemName" class="form-label fw-semibold">Item Name</label>
+                            <input asp-for="ItemName"
+                                   class="form-control form-control-lg"
+                                   placeholder="e.g. Blue Samsung Phone" />
+                            <span asp-validation-for="ItemName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="CategoryId" class="form-label fw-semibold">Category</label>
+                            <select asp-for="CategoryId"
+                                    asp-items="ViewBag.Categories"
+                                    class="form-select form-select-lg">
+                                <option value="">Select an item category</option>
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Description" class="form-label fw-semibold">Description</label>
+                            <textarea asp-for="Description"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Describe the item, its color, brand, and identifying details..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <h5 class="fw-semibold mb-4">Where and When?</h5>
+
+                        <div class="mb-4">
+                            <label asp-for="Location" class="form-label fw-semibold">Found Location</label>
+                            <input asp-for="Location"
+                                   class="form-control form-control-lg"
+                                   placeholder="e.g. University Library, Cafeteria" />
+                            <span asp-validation-for="Location" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="FoundDate" class="form-label fw-semibold">Date Found</label>
+                            <input asp-for="FoundDate"
+                                   type="date"
+                                   class="form-control form-control-lg" />
+                            <span asp-validation-for="FoundDate" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="ImagePath" class="form-label fw-semibold">
+                                Image URL or Path <span class="text-muted fw-normal">(Optional)</span>
+                            </label>
+                            <input asp-for="ImagePath"
+                                   class="form-control"
+                                   placeholder="Enter an image URL or path" />
+                            <span asp-validation-for="ImagePath" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex flex-column flex-sm-row justify-content-end gap-3 pt-3">
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary btn-lg px-4">
+                                Cancel
+                            </a>
+                            <button type="submit"
+                                    class="btn btn-success btn-lg px-4">
+                                Submit Found Item
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <p class="text-muted small text-center mt-4">
+                Thank you for helping make our campus community better.
+            </p>
+
+        </div>
+    </div>
+</div>

@@ -1,5 +1,8 @@
+
 using CampusFind.Data;
 using CampusFind.Models;
+using CampusFind.Interfaces;
+using CampusFind.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,6 +30,13 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/AccessDenied";
 });
+
+builder.Services.AddSingleton<IDbConnectionFactory, SqlConnectionFactory>();
+
+builder.Services.AddScoped<ILostItemRepository, LostItemRepository>();
+builder.Services.AddScoped<IFoundItemRepository, FoundItemRepository>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IClaimRepository, ClaimRepository>();
 
 builder.Services.AddControllersWithViews();
 

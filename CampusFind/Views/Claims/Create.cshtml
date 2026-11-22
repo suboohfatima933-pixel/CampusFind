@@ -1,0 +1,88 @@
+﻿@model CampusFind.Models.ItemClaim
+
+@{
+    ViewData["Title"] = "Submit a Claim";
+    var foundItem = ViewBag.FoundItem as CampusFind.Models.FoundItem;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+
+            <div class="mb-4">
+                <span class="badge bg-primary-subtle text-primary px-3 py-2 mb-3">
+                    CAMPUSFIND
+                </span>
+                <h2 class="fw-bold mb-2">Claim a Found Item</h2>
+                <p class="text-muted mb-0">
+                    Think this item belongs to you? Submit a claim with details that help verify ownership.
+                </p>
+            </div>
+
+            @if (foundItem != null)
+            {
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-semibold mb-3">Item Details</h5>
+                        <h4 class="fw-bold">@foundItem.ItemName</h4>
+                        <p class="text-muted mb-3">@foundItem.Description</p>
+
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <span class="text-muted small d-block">Found Location</span>
+                                <span class="fw-semibold">@foundItem.Location</span>
+                            </div>
+                            <div class="col-sm-6">
+                                <span class="text-muted small d-block">Date Found</span>
+                                <span class="fw-semibold">@foundItem.FoundDate.ToString("dd MMM yyyy")</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-md-5">
+
+                    <h5 class="fw-semibold mb-4">Your Claim</h5>
+
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <input asp-for="FoundItemId" type="hidden" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="Message" class="form-label fw-semibold">
+                                Explain why this item belongs to you
+                            </label>
+                            <textarea asp-for="Message"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Describe identifying details, where you may have lost it, or any information that helps verify ownership..."></textarea>
+                            <span asp-validation-for="Message" class="text-danger small"></span>
+                        </div>
+
+                        <div class="alert alert-info border-0 rounded-3">
+                            Please provide accurate details. The person who reported this item will review your claim.
+                        </div>
+
+                        <div class="d-flex flex-column flex-sm-row justify-content-end gap-3 pt-3">
+                            <a asp-action="Index"
+                               asp-route-foundItemId="@Model.FoundItemId"
+                               class="btn btn-outline-secondary btn-lg px-4">
+                                Cancel
+                            </a>
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg px-4">
+                                Submit Claim
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
