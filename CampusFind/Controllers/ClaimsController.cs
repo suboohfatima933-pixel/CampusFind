@@ -2,8 +2,10 @@
 using System.Security.Claims;
 using CampusFind.Interfaces;
 using CampusFind.Models;
+using CampusFind.Hubs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 
 namespace CampusFind.Controllers
 {
@@ -12,15 +14,17 @@ namespace CampusFind.Controllers
     {
         private readonly IClaimRepository _claimRepository;
         private readonly IFoundItemRepository _foundItemRepository;
+        private readonly IHubContext<NotificationsHub> _hubContext;
 
         public ClaimsController(
             IClaimRepository claimRepository,
-            IFoundItemRepository foundItemRepository)
+            IFoundItemRepository foundItemRepository,
+            IHubContext<NotificationsHub> hubContext)
         {
             _claimRepository = claimRepository;
             _foundItemRepository = foundItemRepository;
+            _hubContext = hubContext;
         }
-
 
         [HttpGet]
         public async Task<IActionResult> Index(int foundItemId)
@@ -46,7 +50,6 @@ namespace CampusFind.Controllers
             return View(claims);
         }
 
-
         [HttpGet]
         public async Task<IActionResult> Create(int foundItemId)
         {
@@ -58,6 +61,7 @@ namespace CampusFind.Controllers
             }
 
             ViewBag.FoundItem = foundItem;
+
             return View(new ItemClaim { FoundItemId = foundItemId });
         }
 
@@ -90,13 +94,21 @@ namespace CampusFind.Controllers
 
             await _claimRepository.AddAsync(claim);
 
-            return RedirectToAction(nameof(Index), new { foundItemId = claim.FoundItemId });
-        }
+            await _hubContext.Clients
+                .User(foundItem.UserId)
+                .SendAsync(
+                    "ReceiveNotification",
+                    "Someone has submitted a claim on your found item: " + foundItem.ItemName);
 
+            return RedirectToAction("Index", "FoundItems");
+        }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateStatus(int claimId, int foundItemId, string status)
+        public async Task<IActionResult> UpdateStatus(
+            int claimId,
+            int foundItemId,
+            string status)
         {
             var foundItem = await _foundItemRepository.GetByIdAsync(foundItemId);
 
@@ -117,10 +129,29 @@ namespace CampusFind.Controllers
                 return BadRequest();
             }
 
-            await _claimRepository.UpdateStatusAsync(claimId, foundItemId, status);
+            var claims = await _claimRepository.GetByFoundItemIdAsync(foundItemId);
+            var claim = claims.FirstOrDefault(c => c.ClaimId == claimId);
+
+            if (claim == null)
+            {
+                return NotFound();
+            }
+
+            var updated = await _claimRepository.UpdateStatusAsync(
+                claimId,
+                foundItemId,
+                status);
+
+            if (updated)
+            {
+                await _hubContext.Clients
+                    .User(claim.UserId)
+                    .SendAsync(
+                        "ReceiveNotification",
+                        "Your claim for " + foundItem.ItemName + " has been " + status.ToLower() + ".");
+            }
 
             return RedirectToAction(nameof(Index), new { foundItemId });
         }
-
     }
 }

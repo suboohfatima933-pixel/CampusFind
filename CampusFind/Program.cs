@@ -3,6 +3,7 @@ using CampusFind.Data;
 using CampusFind.Models;
 using CampusFind.Interfaces;
 using CampusFind.Repositories;
+using CampusFind.Hubs;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -38,6 +39,35 @@ builder.Services.AddScoped<IFoundItemRepository, FoundItemRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IClaimRepository, ClaimRepository>();
 
+builder.Services.AddScoped<IRepository<LostItem>>(sp =>
+    new Repository<LostItem>(
+        sp.GetRequiredService<IDbConnectionFactory>(),
+        "LostItems",
+        "LostItemId"));
+
+builder.Services.AddScoped<IRepository<FoundItem>>(sp =>
+    new Repository<FoundItem>(
+        sp.GetRequiredService<IDbConnectionFactory>(),
+        "FoundItems",
+        "FoundItemId"));
+
+builder.Services.AddScoped<IRepository<Category>>(sp =>
+    new Repository<Category>(
+        sp.GetRequiredService<IDbConnectionFactory>(),
+        "Categories",
+        "CategoryId"));
+
+builder.Services.AddDistributedMemoryCache();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(20);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+builder.Services.AddSignalR();
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -51,8 +81,12 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseSession();
+
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.MapHub<NotificationsHub>("/notificationsHub");
 
 app.MapStaticAssets();
 

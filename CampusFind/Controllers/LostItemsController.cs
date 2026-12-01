@@ -22,7 +22,6 @@ namespace CampusFind.Controllers
             _categoryRepository = categoryRepository;
         }
 
-
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Index()
@@ -35,11 +34,13 @@ namespace CampusFind.Controllers
             return View(lostItems);
         }
 
-
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Search(string? searchTerm, int? categoryId)
         {
+            HttpContext.Session.SetString("LastSearchTerm", searchTerm ?? "");
+            HttpContext.Session.SetString("LastCategoryId", categoryId?.ToString() ?? "");
+
             var lostItems = await _lostItemRepository.SearchAsync(searchTerm, categoryId);
 
             var results = lostItems.Select(item => new
@@ -56,7 +57,6 @@ namespace CampusFind.Controllers
 
             return Json(results);
         }
-
 
         [HttpGet]
         public async Task<IActionResult> Create()
