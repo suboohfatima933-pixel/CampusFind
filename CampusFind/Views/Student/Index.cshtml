@@ -2,7 +2,238 @@
     ViewData["Title"] = "Student Dashboard";
 }
 
-<nav class="navbar navbar-expand-lg sticky-top">
+<style>
+    .dashboard-page {
+        background: #f5f7fc;
+        min-height: 100vh;
+        padding: 42px 0 70px;
+    }
+
+    .dashboard-navbar {
+        background: #fff;
+        border-bottom: 1px solid #e9edf5;
+        box-shadow: 0 4px 18px rgba(20, 42, 78, .04);
+    }
+
+        .dashboard-navbar .navbar-brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: #204f98;
+            letter-spacing: -.8px;
+        }
+
+        .dashboard-navbar .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #2457a7;
+            color: white;
+            margin-right: 9px;
+        }
+
+        .dashboard-navbar .nav-link {
+            color: #526176;
+            font-weight: 600;
+            padding: 12px 15px !important;
+            transition: .2s;
+        }
+
+            .dashboard-navbar .nav-link:hover,
+            .dashboard-navbar .nav-link.active {
+                color: #2457a7;
+            }
+
+    .dashboard-welcome {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(115deg, #142f55 0%, #2457a7 70%, #3676c5 100%);
+        border-radius: 22px;
+        padding: 46px;
+        color: white;
+        box-shadow: 0 16px 40px rgba(30, 74, 135, .16);
+    }
+
+        .dashboard-welcome::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -65px;
+            top: -110px;
+            box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025);
+        }
+
+    .welcome-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255,255,255,.14);
+        border: 1px solid rgba(255,255,255,.15);
+        border-radius: 30px;
+        padding: 8px 15px;
+        font-size: 13px;
+        margin-bottom: 22px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: clamp(28px, 4vw, 40px);
+        font-weight: 800;
+        letter-spacing: -.8px;
+        margin-bottom: 12px;
+    }
+
+    .dashboard-welcome p {
+        color: #dce8f8;
+        font-size: 16px;
+        line-height: 1.8;
+        max-width: 600px;
+        margin-bottom: 0;
+    }
+
+    .welcome-decoration {
+        position: absolute;
+        right: 9%;
+        bottom: -18px;
+        font-size: 150px;
+        color: rgba(255,255,255,.10);
+        transform: rotate(-12deg);
+    }
+
+    .dashboard-section {
+        margin-top: 46px;
+    }
+
+    .section-title {
+        color: #19375f;
+        font-weight: 800;
+        font-size: 25px;
+        letter-spacing: -.5px;
+    }
+
+    .section-description {
+        color: #7b8799;
+        font-size: 14px;
+        margin-top: 6px;
+    }
+
+    .action-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 27px;
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 17px;
+        color: #26364d;
+        transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+
+        .action-card:hover {
+            transform: translateY(-6px);
+            border-color: #b9cdef;
+            box-shadow: 0 15px 35px rgba(32, 72, 125, .10);
+            color: #2457a7;
+        }
+
+    .action-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 55px;
+        height: 55px;
+        border-radius: 15px;
+        background: #edf3fc;
+        color: #2457a7;
+        font-size: 25px;
+        margin-bottom: 22px;
+    }
+
+    .action-card h5 {
+        font-size: 18px;
+        font-weight: 750;
+        margin-bottom: 9px;
+    }
+
+    .action-card p {
+        color: #7b8799;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    .action-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #2457a7;
+        font-weight: 700;
+        font-size: 14px;
+        margin-top: auto;
+    }
+
+    .action-card.report-card .action-icon {
+        background: #fff2e7;
+        color: #d77b2b;
+    }
+
+    .action-card.found-card .action-icon {
+        background: #e8f6ef;
+        color: #278454;
+    }
+
+    .dashboard-recent {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 18px;
+        padding: 28px;
+    }
+
+    .view-all-link {
+        color: #2457a7;
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .dashboard-footer {
+        background: #142f55;
+        color: #d0dced;
+        padding: 30px 0;
+    }
+
+        .dashboard-footer strong {
+            color: white;
+            font-size: 19px;
+        }
+
+    @@media (max-width: 768px) {
+        .dashboard-page {
+            padding-top: 25px;
+        }
+
+        .dashboard-welcome {
+            padding: 30px 25px;
+        }
+
+        .welcome-decoration {
+            display: none;
+        }
+
+        .dashboard-section {
+            margin-top: 34px;
+        }
+
+        .dashboard-recent {
+            padding: 20px;
+        }
+    }
+</style>
+
+<nav class="navbar navbar-expand-lg dashboard-navbar sticky-top">
     <div class="container">
         <a class="navbar-brand" asp-controller="Student" asp-action="Index">
             <span class="brand-icon">
@@ -24,19 +255,17 @@
                        class="nav-link active">Dashboard</a>
                 </li>
                 <li class="nav-item">
-                    <a asp-controller="Home" asp-action="Index"
-                       asp-fragment="recent-items" class="nav-link">
-                        Browse Items
-                    </a>
+                    <a asp-controller="LostItems" asp-action="Index"
+                       class="nav-link">Lost Items</a>
                 </li>
                 <li class="nav-item">
-                    <a href="#quick-actions" class="nav-link">
-                        Quick Actions
-                    </a>
+                    <a asp-controller="FoundItems" asp-action="Index"
+                       class="nav-link">Found Items</a>
                 </li>
                 <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
                     <form asp-controller="Account" asp-action="Logout" method="post">
                         <button type="submit" class="btn btn-outline-custom">
+                            <i class="bi bi-box-arrow-right me-1"></i>
                             Logout
                         </button>
                     </form>
@@ -46,185 +275,122 @@
     </div>
 </nav>
 
-<section class="section-padding">
+<main class="dashboard-page">
     <div class="container">
 
-        <div class="dashboard-welcome mb-4">
-            <span class="hero-label">
-                <i class="bi bi-mortarboard me-2"></i>
+        <section class="dashboard-welcome">
+            <div class="welcome-label">
+                <i class="bi bi-mortarboard"></i>
                 Student Portal
-            </span>
+            </div>
 
-            <h2 class="fw-bold">
-                Welcome to CampusFind, @(User.Identity?.Name ?? "Student")!
-            </h2>
+            <h1>Welcome back, @(User.Identity?.Name ?? "Student")!</h1>
 
-            <p class="mb-0">
-                Find missing belongings, report found items
-                and help your campus community.
+            <p>
+                Your campus community starts here. Browse missing belongings,
+                report found items and help reunite people with what matters to them.
             </p>
-        </div>
 
-        <div class="row g-4 mb-5">
-            <div class="col-md-4">
-                <div class="dashboard-stat">
-                    <div class="feature-icon">
-                        <i class="bi bi-search"></i>
-                    </div>
-                    <h3>12</h3>
-                    <p class="text-muted mb-0">Active Lost Reports</p>
-                </div>
+            <div class="welcome-decoration">
+                <i class="bi bi-search"></i>
             </div>
+        </section>
 
-            <div class="col-md-4">
-                <div class="dashboard-stat">
-                    <div class="feature-icon">
-                        <i class="bi bi-box-seam"></i>
-                    </div>
-                    <h3>08</h3>
-                    <p class="text-muted mb-0">Found Items</p>
-                </div>
+        <section class="dashboard-section">
+            <div class="mb-4">
+                <h2 class="section-title">Quick Actions</h2>
+                <p class="section-description">
+                    What would you like to do today?
+                </p>
             </div>
-
-            <div class="col-md-4">
-                <div class="dashboard-stat">
-                    <div class="feature-icon">
-                        <i class="bi bi-check-circle"></i>
-                    </div>
-                    <h3>05</h3>
-                    <p class="text-muted mb-0">Items Recovered</p>
-                </div>
-            </div>
-        </div>
-
-        <div id="quick-actions">
-            <h3 class="section-heading mb-4">
-                What Would You Like To Do?
-            </h3>
 
             <div class="row g-4">
-                <div class="col-md-4">
-                    <a asp-controller="Home" asp-action="Index"
-                       asp-fragment="recent-items" class="dashboard-action">
-                        <i class="bi bi-search"></i>
-                        <h5>Find an Item</h5>
-                        <p class="text-muted mb-0">
-                            Browse items reported by other students.
+                <div class="col-md-6 col-lg-4">
+                    <a asp-controller="LostItems" asp-action="Index"
+                       class="action-card">
+                        <div class="action-icon">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <h5>Find a Lost Item</h5>
+                        <p>
+                            Browse lost-item reports and search for belongings
+                            reported by other students.
                         </p>
+                        <span class="action-link">
+                            Browse Lost Items
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
                     </a>
                 </div>
 
-                <div class="col-md-4">
-                    <a href="#recent-items" class="dashboard-action">
-                        <i class="bi bi-exclamation-circle"></i>
-                        <h5>Report Lost Item</h5>
-                        <p class="text-muted mb-0">
-                            Report something you have lost on campus.
+                <div class="col-md-6 col-lg-4">
+                    <a asp-controller="LostItems" asp-action="Create"
+                       class="action-card report-card">
+                        <div class="action-icon">
+                            <i class="bi bi-exclamation-circle"></i>
+                        </div>
+                        <h5>Report a Lost Item</h5>
+                        <p>
+                            Tell the campus community about something
+                            you have misplaced.
                         </p>
+                        <span class="action-link">
+                            Create Lost Report
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
                     </a>
                 </div>
 
-                <div class="col-md-4">
-                    <a href="#recent-items" class="dashboard-action">
-                        <i class="bi bi-box-seam"></i>
-                        <h5>Report Found Item</h5>
-                        <p class="text-muted mb-0">
-                            Help another student recover their belongings.
+                <div class="col-md-6 col-lg-4">
+                    <a asp-controller="FoundItems" asp-action="Create"
+                       class="action-card found-card">
+                        <div class="action-icon">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                        <h5>Report a Found Item</h5>
+                        <p>
+                            Help someone recover their belongings by
+                            reporting an item you found.
                         </p>
+                        <span class="action-link">
+                            Create Found Report
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
                     </a>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="mt-5" id="recent-items">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h3 class="section-heading mb-0">Recent Reports</h3>
+        <section class="dashboard-section" id="recent-items">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div>
+                    <h2 class="section-title">Recent Campus Reports</h2>
+                    <p class="section-description mb-0">
+                        The latest lost and found reports from your campus.
+                    </p>
+                </div>
 
-                <a asp-controller="Home" asp-action="Index"
-                   asp-fragment="recent-items">
-                    View All
-                    <i class="bi bi-arrow-right"></i>
+                <a asp-controller="FoundItems" asp-action="Index"
+                   class="view-all-link">
+                    Browse Found Items
+                    <i class="bi bi-arrow-right ms-1"></i>
                 </a>
             </div>
 
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="item-card">
-                        <div class="item-image">
-                            <i class="bi bi-wallet2"></i>
-                        </div>
-
-                        <span class="status-badge">Found</span>
-
-                        <h5 class="mt-3">Black Wallet</h5>
-                        <p>Found near the university library.</p>
-
-                        <small class="text-muted">
-                            <i class="bi bi-geo-alt"></i>
-                            University Library
-                        </small>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="item-card">
-                        <div class="item-image">
-                            <i class="bi bi-headphones"></i>
-                        </div>
-
-                        <span class="status-badge"
-                              style="background:#FFF0D9;color:#A76816;">
-                            Lost
-                        </span>
-
-                        <h5 class="mt-3">Wireless Earbuds</h5>
-                        <p>Missing around the CS department.</p>
-
-                        <small class="text-muted">
-                            <i class="bi bi-geo-alt"></i>
-                            CS Department
-                        </small>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="item-card">
-                        <div class="item-image">
-                            <i class="bi bi-journal-bookmark"></i>
-                        </div>
-
-                        <span class="status-badge">Found</span>
-
-                        <h5 class="mt-3">Notebook</h5>
-                        <p>Found inside an academic block.</p>
-
-                        <small class="text-muted">
-                            <i class="bi bi-geo-alt"></i>
-                            Academic Block
-                        </small>
-                    </div>
-                </div>
+            <div class="dashboard-recent">
+                @await Component.InvokeAsync("RecentItems")
             </div>
-        </div>
+        </section>
 
     </div>
-</section>
+</main>
 
-<footer class="site-footer">
-    <div class="container text-center">
-        <h4 class="text-white">
-            <i class="bi bi-search me-2"></i>
-            CampusFind
-        </h4>
-
-        <p class="mt-2">
-            Helping students reconnect with their belongings.
-        </p>
-
-        <div class="footer-bottom">
-            <small>
-                &copy; 2026 CampusFind. All Rights Reserved.
-            </small>
-        </div>
+<footer class="dashboard-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <strong>
+            <i class="bi bi-search me-2"></i>CampusFind
+        </strong>
+        <small>Helping students reconnect with their belongings.</small>
+        <small>© 2026 CampusFind</small>
     </div>
 </footer>

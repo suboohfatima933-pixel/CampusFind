@@ -13,15 +13,17 @@ namespace CampusFind.Controllers
     {
         private readonly IFoundItemRepository _foundItemRepository;
         private readonly ICategoryRepository _categoryRepository;
+        private readonly IWebHostEnvironment _environment;
 
         public FoundItemsController(
             IFoundItemRepository foundItemRepository,
-            ICategoryRepository categoryRepository)
+            ICategoryRepository categoryRepository,
+            IWebHostEnvironment environment)
         {
             _foundItemRepository = foundItemRepository;
             _categoryRepository = categoryRepository;
+            _environment = environment;
         }
-
 
         [AllowAnonymous]
         [HttpGet]
@@ -35,7 +37,6 @@ namespace CampusFind.Controllers
             return View(foundItems);
         }
 
-
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -46,8 +47,24 @@ namespace CampusFind.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
-            [Bind("CategoryId,ItemName,Description,Location,FoundDate,ImagePath")] FoundItem item)
+            [Bind("CategoryId,ItemName,Description,Location,FoundDate")] FoundItem item,
+            IFormFile? imageFile)
         {
+            if (imageFile != null && imageFile.Length > 0)
+            {
+                var extension = Path.GetExtension(imageFile.FileName).ToLowerInvariant();
+                var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+
+                if (!allowedExtensions.Contains(extension))
+                {
+                    ModelState.AddModelError("imageFile", "Only JPG, JPEG, PNG, and WEBP images are allowed.");
+                }
+                else if (imageFile.Length > 5 * 1024 * 1024)
+                {
+                    ModelState.AddModelError("imageFile", "The image size must not exceed 5 MB.");
+                }
+            }
+
             if (!ModelState.IsValid)
             {
                 await LoadCategories();
@@ -57,18 +74,12 @@ namespace CampusFind.Controllers
             item.UserId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
             item.Status = "Available";
             item.CreatedAt = DateTime.Now;
+            item.ImagePath = await SaveImageAsync(imageFile);
 
             await _foundItemRepository.AddAsync(item);
 
             return RedirectToAction(nameof(Index));
         }
-
-        private async Task LoadCategories()
-        {
-            var categories = await _categoryRepository.GetAllAsync();
-            ViewBag.Categories = new SelectList(categories, "CategoryId", "CategoryName");
-        }
-
 
         [AllowAnonymous]
         [HttpGet]
@@ -91,5 +102,29 @@ namespace CampusFind.Controllers
             return Json(results);
         }
 
+        private async Task<string?> SaveImageAsync(IFormFile? imageFile)
+        {
+            if (imageFile == null || imageFile.Length == 0)
+            {
+                return null;
+            }
+
+            var uploadFolder = Path.Combine(_environment.WebRootPath, "uploads", "found");
+            Directory.CreateDirectory(uploadFolder);
+
+            var fileName = $"{Guid.NewGuid()}{Path.GetExtension(imageFile.FileName).ToLowerInvariant()}";
+            var filePath = Path.Combine(uploadFolder, fileName);
+
+            await using var stream = new FileStream(filePath, FileMode.Create);
+            await imageFile.CopyToAsync(stream);
+
+            return $"/uploads/found/{fileName}";
+        }
+
+        private async Task LoadCategories()
+        {
+            var categories = await _categoryRepository.GetAllAsync();
+            ViewBag.Categories = new SelectList(categories, "CategoryId", "CategoryName");
+        }
     }
 }

@@ -5,84 +5,309 @@
     var foundItem = ViewBag.FoundItem as CampusFind.Models.FoundItem;
 }
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-9 col-xl-8">
+<style>
+    .claim-page {
+        min-height: 100vh;
+        background: #f5f7fc;
+        padding: 48px 0 75px;
+    }
+
+    .claim-container {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .claim-heading {
+        color: #19375f;
+        font-size: clamp(29px, 4vw, 38px);
+        font-weight: 800;
+        letter-spacing: -.7px;
+    }
+
+    .claim-subtitle {
+        color: #78869a;
+        line-height: 1.7;
+    }
+
+    .claim-label {
+        display: inline-block;
+        padding: 8px 14px;
+        background: #eaf1fc;
+        color: #2457a7;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: .5px;
+    }
+
+    .claim-card {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 20px;
+        box-shadow: 0 10px 32px rgba(25, 55, 95, .06);
+        overflow: hidden;
+    }
+
+    .claim-card-header {
+        padding: 25px 35px;
+        background: linear-gradient(110deg, #19375f, #2457a7);
+        color: white;
+    }
+
+        .claim-card-header h5 {
+            font-weight: 750;
+            margin-bottom: 6px;
+        }
+
+        .claim-card-header p {
+            color: #dce8f8;
+            font-size: 13px;
+            margin: 0;
+        }
+
+    .claim-card-body {
+        padding: 35px;
+    }
+
+    .claim-item {
+        border: 1px solid #e8edf5;
+        border-radius: 16px;
+        padding: 24px;
+        background: #fbfcff;
+        margin-bottom: 25px;
+    }
+
+    .claim-item-icon {
+        width: 54px;
+        height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eaf1fc;
+        color: #2457a7;
+        border-radius: 14px;
+        font-size: 25px;
+    }
+
+    .claim-item h4 {
+        color: #203653;
+        font-weight: 800;
+        margin: 15px 0 8px;
+    }
+
+    .claim-item-description {
+        color: #78869a;
+        line-height: 1.65;
+        font-size: 14px;
+    }
+
+    .claim-detail {
+        color: #65758b;
+        font-size: 13px;
+    }
+
+        .claim-detail i {
+            color: #2457a7;
+            margin-right: 7px;
+        }
+
+    .claim-form .form-label {
+        color: #34465f;
+        font-weight: 650;
+        font-size: 14px;
+        margin-bottom: 9px;
+    }
+
+    .claim-form textarea {
+        min-height: 150px;
+        resize: vertical;
+        border: 1px solid #dce4ef;
+        border-radius: 10px;
+        padding: 14px;
+    }
+
+        .claim-form textarea:focus {
+            border-color: #2457a7;
+            box-shadow: 0 0 0 3px rgba(36, 87, 167, .10);
+        }
+
+    .claim-tip {
+        display: flex;
+        gap: 12px;
+        background: #edf4ff;
+        color: #526b8e;
+        border-radius: 12px;
+        padding: 15px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+        .claim-tip i {
+            color: #2457a7;
+            font-size: 19px;
+        }
+
+    .btn-claim-submit {
+        background: #2457a7;
+        border: 1px solid #2457a7;
+        color: white;
+        border-radius: 10px;
+        padding: 12px 23px;
+        font-weight: 700;
+    }
+
+        .btn-claim-submit:hover {
+            background: #193f7c;
+            color: white;
+        }
+
+    .btn-claim-cancel {
+        border: 1px solid #dce4ef;
+        color: #53647b;
+        border-radius: 10px;
+        padding: 12px 23px;
+        font-weight: 650;
+    }
+
+        .btn-claim-cancel:hover {
+            background: #f3f6fa;
+            color: #19375f;
+        }
+
+    @@media (max-width: 576px) {
+        .claim-page {
+            padding: 30px 0 50px;
+        }
+
+        .claim-card-header {
+            padding: 22px;
+        }
+
+        .claim-card-body {
+            padding: 23px;
+        }
+    }
+</style>
+
+<main class="claim-page">
+    <div class="container">
+        <div class="claim-container">
 
             <div class="mb-4">
-                <span class="badge bg-primary-subtle text-primary px-3 py-2 mb-3">
-                    CAMPUSFIND
-                </span>
-                <h2 class="fw-bold mb-2">Claim a Found Item</h2>
-                <p class="text-muted mb-0">
-                    Think this item belongs to you? Submit a claim with details that help verify ownership.
+                <span class="claim-label">CAMPUSFIND COMMUNITY</span>
+                <h1 class="claim-heading mt-3 mb-2">Claim a Found Item</h1>
+                <p class="claim-subtitle mb-0">
+                    Think you've found your missing belongings?
+                    Share identifying details to help verify ownership.
                 </p>
             </div>
 
             @if (foundItem != null)
             {
-                <div class="card border-0 shadow-sm rounded-4 mb-4">
-                    <div class="card-body p-4">
-                        <h5 class="fw-semibold mb-3">Item Details</h5>
-                        <h4 class="fw-bold">@foundItem.ItemName</h4>
-                        <p class="text-muted mb-3">@foundItem.Description</p>
+                <div class="claim-card mb-4">
+                    <div class="claim-card-header">
+                        <h5><i class="bi bi-box-seam me-2"></i>Item You're Claiming</h5>
+                        <p>Review the found item information before submitting your claim.</p>
+                    </div>
 
-                        <div class="row g-3">
-                            <div class="col-sm-6">
-                                <span class="text-muted small d-block">Found Location</span>
-                                <span class="fw-semibold">@foundItem.Location</span>
+                    <div class="claim-card-body">
+                        <div class="claim-item mb-0">
+                            <div class="claim-item-icon">
+                                <i class="bi bi-box-seam"></i>
                             </div>
-                            <div class="col-sm-6">
-                                <span class="text-muted small d-block">Date Found</span>
-                                <span class="fw-semibold">@foundItem.FoundDate.ToString("dd MMM yyyy")</span>
+
+                            <h4>@foundItem.ItemName</h4>
+                            <p class="claim-item-description mb-4">
+                                @foundItem.Description
+                            </p>
+
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <div class="claim-detail">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <strong>Found Location</strong>
+                                    </div>
+                                    <div class="fw-semibold mt-1">@foundItem.Location</div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="claim-detail">
+                                        <i class="bi bi-calendar3"></i>
+                                        <strong>Date Found</strong>
+                                    </div>
+                                    <div class="fw-semibold mt-1">
+                                        @foundItem.FoundDate.ToString("dd MMM yyyy")
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <div class="claim-card">
+                    <div class="claim-card-body">
+                        <h5 class="fw-bold mb-2" style="color:#19375f;">
+                            Your Ownership Claim
+                        </h5>
+                        <p class="text-muted small mb-4">
+                            Explain why you believe this item belongs to you.
+                        </p>
+
+                        <form asp-action="Create" method="post" class="claim-form">
+                            @Html.AntiForgeryToken()
+
+                            <input asp-for="FoundItemId" type="hidden" />
+
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                            <div class="mb-4">
+                                <label asp-for="Message" class="form-label">
+                                    Ownership Explanation
+                                </label>
+                                <textarea asp-for="Message"
+                                          class="form-control"
+                                          placeholder="Describe identifying details, where you lost the item, or anything that helps verify that it belongs to you..."></textarea>
+                                <span asp-validation-for="Message" class="text-danger small"></span>
+                                <div class="form-text">
+                                    Enter between 10 and 1000 characters.
+                                </div>
+                            </div>
+
+                            <div class="claim-tip mb-4">
+                                <i class="bi bi-info-circle"></i>
+                                <span>
+                                    Your claim will be sent to the student who reported this item.
+                                    They will review your explanation and decide whether to approve it.
+                                </span>
+                            </div>
+
+                            <div class="d-flex flex-column flex-sm-row justify-content-end gap-3">
+                                <a asp-controller="FoundItems"
+                                   asp-action="Index"
+                                   class="btn btn-claim-cancel">
+                                    Cancel
+                                </a>
+
+                                <button type="submit" class="btn btn-claim-submit">
+                                    <i class="bi bi-send me-2"></i>Submit Claim
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    The requested found item could not be loaded.
+                    <a asp-controller="FoundItems" asp-action="Index">Browse Found Items</a>
+                </div>
             }
 
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body p-4 p-md-5">
-
-                    <h5 class="fw-semibold mb-4">Your Claim</h5>
-
-                    <form asp-action="Create" method="post">
-                        @Html.AntiForgeryToken()
-
-                        <input asp-for="FoundItemId" type="hidden" />
-
-                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-                        <div class="mb-4">
-                            <label asp-for="Message" class="form-label fw-semibold">
-                                Explain why this item belongs to you
-                            </label>
-                            <textarea asp-for="Message"
-                                      class="form-control"
-                                      rows="5"
-                                      placeholder="Describe identifying details, where you may have lost it, or any information that helps verify ownership..."></textarea>
-                            <span asp-validation-for="Message" class="text-danger small"></span>
-                        </div>
-
-                        <div class="alert alert-info border-0 rounded-3">
-                            Please provide accurate details. The person who reported this item will review your claim.
-                        </div>
-
-                        <div class="d-flex flex-column flex-sm-row justify-content-end gap-3 pt-3">
-                            <a asp-action="Index"
-                               asp-route-foundItemId="@Model.FoundItemId"
-                               class="btn btn-outline-secondary btn-lg px-4">
-                                Cancel
-                            </a>
-                            <button type="submit"
-                                    class="btn btn-primary btn-lg px-4">
-                                Submit Claim
-                            </button>
-                        </div>
-                    </form>
-
-                </div>
-            </div>
         </div>
     </div>
-</div>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

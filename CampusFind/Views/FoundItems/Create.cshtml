@@ -7,21 +7,15 @@
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-9 col-xl-8">
-
             <div class="mb-4">
-                <span class="badge bg-success-subtle text-success px-3 py-2 mb-3">
-                    CAMPUSFIND
-                </span>
+                <span class="badge bg-success-subtle text-success px-3 py-2 mb-3">CAMPUSFIND</span>
                 <h2 class="fw-bold mb-2">Report a Found Item</h2>
-                <p class="text-muted mb-0">
-                    Help reunite lost belongings with their owners by sharing the details below.
-                </p>
+                <p class="text-muted mb-0">Help reunite lost belongings with their owners by sharing the details below.</p>
             </div>
 
             <div class="card border-0 shadow-sm rounded-4">
                 <div class="card-body p-4 p-md-5">
-
-                    <form asp-action="Create" method="post">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
                         @Html.AntiForgeryToken()
 
                         <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
@@ -30,17 +24,13 @@
 
                         <div class="mb-4">
                             <label asp-for="ItemName" class="form-label fw-semibold">Item Name</label>
-                            <input asp-for="ItemName"
-                                   class="form-control form-control-lg"
-                                   placeholder="e.g. Blue Samsung Phone" />
+                            <input asp-for="ItemName" class="form-control form-control-lg" placeholder="e.g. Blue Samsung Phone" />
                             <span asp-validation-for="ItemName" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-4">
                             <label asp-for="CategoryId" class="form-label fw-semibold">Category</label>
-                            <select asp-for="CategoryId"
-                                    asp-items="ViewBag.Categories"
-                                    class="form-select form-select-lg">
+                            <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select form-select-lg">
                                 <option value="">Select an item category</option>
                             </select>
                             <span asp-validation-for="CategoryId" class="text-danger small"></span>
@@ -48,10 +38,7 @@
 
                         <div class="mb-4">
                             <label asp-for="Description" class="form-label fw-semibold">Description</label>
-                            <textarea asp-for="Description"
-                                      class="form-control"
-                                      rows="4"
-                                      placeholder="Describe the item, its color, brand, and identifying details..."></textarea>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe the item, its color, brand, and identifying details..."></textarea>
                             <span asp-validation-for="Description" class="text-danger small"></span>
                         </div>
 
@@ -61,49 +48,54 @@
 
                         <div class="mb-4">
                             <label asp-for="Location" class="form-label fw-semibold">Found Location</label>
-                            <input asp-for="Location"
-                                   class="form-control form-control-lg"
-                                   placeholder="e.g. University Library, Cafeteria" />
+                            <input asp-for="Location" class="form-control form-control-lg" placeholder="e.g. University Library, Cafeteria" />
                             <span asp-validation-for="Location" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-4">
                             <label asp-for="FoundDate" class="form-label fw-semibold">Date Found</label>
-                            <input asp-for="FoundDate"
-                                   type="date"
-                                   class="form-control form-control-lg" />
+                            <input asp-for="FoundDate" type="date" class="form-control form-control-lg" />
                             <span asp-validation-for="FoundDate" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-4">
-                            <label asp-for="ImagePath" class="form-label fw-semibold">
-                                Image URL or Path <span class="text-muted fw-normal">(Optional)</span>
-                            </label>
-                            <input asp-for="ImagePath"
-                                   class="form-control"
-                                   placeholder="Enter an image URL or path" />
-                            <span asp-validation-for="ImagePath" class="text-danger small"></span>
+                            <label for="imageFile" class="form-label fw-semibold">Upload Item Image <span class="text-muted fw-normal">(Optional)</span></label>
+                            <input type="file" name="imageFile" id="imageFile" class="form-control form-control-lg" accept=".jpg,.jpeg,.png,.webp" onchange="previewItemImage(event)" />
+                            <div class="form-text">JPG, JPEG, PNG, or WEBP. Maximum size: 5 MB.</div>
+                            @Html.ValidationMessage("imageFile", new { @class = "text-danger small" })
+                            <div class="mt-3">
+                                <img id="imagePreview" src="#" alt="Selected item preview" class="img-fluid rounded-3 shadow-sm" style="display:none; max-height:220px; object-fit:contain;" />
+                            </div>
                         </div>
 
                         <div class="d-flex flex-column flex-sm-row justify-content-end gap-3 pt-3">
-                            <a asp-action="Index"
-                               class="btn btn-outline-secondary btn-lg px-4">
-                                Cancel
-                            </a>
-                            <button type="submit"
-                                    class="btn btn-success btn-lg px-4">
-                                Submit Found Item
-                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">Cancel</a>
+                            <button type="submit" class="btn btn-success btn-lg px-4">Submit Found Report</button>
                         </div>
-
                     </form>
                 </div>
             </div>
 
-            <p class="text-muted small text-center mt-4">
-                Thank you for helping make our campus community better.
-            </p>
-
+            <p class="text-muted small text-center mt-4">Thank you for helping make our campus community better.</p>
         </div>
     </div>
 </div>
+
+<script>
+    function previewItemImage(event) {
+        const preview = document.getElementById("imagePreview");
+        const file = event.target.files[0];
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+        } else {
+            preview.src = "#";
+            preview.style.display = "none";
+        }
+    }
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

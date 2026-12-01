@@ -4,68 +4,313 @@
     ViewData["Title"] = "Manage Claims";
 }
 
-<div class="container py-5">
-    <div class="mb-4">
-        <span class="badge bg-primary-subtle text-primary px-3 py-2 mb-3">
-            CAMPUSFIND
-        </span>
-        <h2 class="fw-bold">Manage Claims</h2>
-        <p class="text-muted">
-            Review ownership claims submitted for Found Item #@ViewBag.FoundItemId.
-        </p>
-    </div>
+<style>
+    .claims-page {
+        min-height: 100vh;
+        background: #f5f7fc;
+        padding: 48px 0 75px;
+    }
 
-    @if (Model.Any())
-    {
-        <div class="card border-0 shadow-sm rounded-4">
-            <div class="card-body p-4">
+    .claims-heading {
+        color: #19375f;
+        font-size: clamp(29px, 4vw, 38px);
+        font-weight: 800;
+        letter-spacing: -.7px;
+    }
+
+    .claims-subtitle {
+        color: #78869a;
+        line-height: 1.7;
+    }
+
+    .claims-label {
+        display: inline-block;
+        padding: 8px 14px;
+        background: #eaf1fc;
+        color: #2457a7;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: .5px;
+    }
+
+    .claims-summary {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 16px;
+        padding: 20px;
+        height: 100%;
+    }
+
+        .claims-summary span {
+            color: #78869a;
+            font-size: 13px;
+        }
+
+        .claims-summary h3 {
+            color: #19375f;
+            font-size: 28px;
+            font-weight: 800;
+            margin: 8px 0 0;
+        }
+
+    .claims-panel {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(27, 54, 91, .045);
+        overflow: hidden;
+    }
+
+    .claims-panel-header {
+        padding: 23px 26px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+        .claims-panel-header h5 {
+            color: #19375f;
+            font-weight: 750;
+            margin: 0;
+        }
+
+    .claims-table {
+        margin: 0;
+    }
+
+        .claims-table thead th {
+            background: #f8faff;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            padding: 16px;
+            border-bottom: 1px solid #e8edf5;
+            white-space: nowrap;
+        }
+
+        .claims-table tbody td {
+            color: #34465f;
+            font-size: 14px;
+            padding: 18px 16px;
+            vertical-align: middle;
+            border-color: #edf0f5;
+        }
+
+    .claim-number {
+        color: #2457a7;
+        font-weight: 800;
+    }
+
+    .claim-message {
+        min-width: 220px;
+        max-width: 380px;
+        white-space: normal;
+        line-height: 1.6;
+    }
+
+    .claim-status {
+        display: inline-block;
+        border-radius: 30px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .status-pending {
+        background: #fff3d9;
+        color: #9b6713;
+    }
+
+    .status-approved {
+        background: #e8f6ef;
+        color: #218253;
+    }
+
+    .status-rejected {
+        background: #fdecec;
+        color: #bd4141;
+    }
+
+    .btn-approve {
+        background: #218253;
+        border: 1px solid #218253;
+        color: white;
+        border-radius: 8px;
+        padding: 7px 11px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+        .btn-approve:hover {
+            background: #17613f;
+            color: white;
+        }
+
+    .btn-reject {
+        background: white;
+        border: 1px solid #e3a3a3;
+        color: #bd4141;
+        border-radius: 8px;
+        padding: 7px 11px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+        .btn-reject:hover {
+            background: #fdecec;
+            color: #a83232;
+        }
+
+    .claims-empty {
+        padding: 65px 20px;
+        text-align: center;
+        color: #78869a;
+    }
+
+        .claims-empty i {
+            display: block;
+            color: #9aacc5;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .claims-empty h5 {
+            color: #19375f;
+            font-weight: 750;
+        }
+
+    @@media (max-width: 576px) {
+        .claims-page {
+            padding-top: 30px;
+        }
+    }
+</style>
+
+<main class="claims-page">
+    <div class="container">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <span class="claims-label">CAMPUSFIND COMMUNITY</span>
+                <h1 class="claims-heading mt-3 mb-2">Manage Claims</h1>
+                <p class="claims-subtitle mb-0">
+                    Review ownership requests submitted by students.
+                </p>
+            </div>
+
+            <a asp-controller="FoundItems" asp-action="Index"
+               class="btn btn-outline-primary px-4">
+                <i class="bi bi-arrow-left me-2"></i>Back to Found Items
+            </a>
+        </div>
+
+        @{
+            var totalClaims = Model.Count();
+            var pendingClaims = Model.Count(c => c.Status == "Pending");
+            var approvedClaims = Model.Count(c => c.Status == "Approved");
+            var rejectedClaims = Model.Count(c => c.Status == "Rejected");
+        }
+
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="claims-summary">
+                    <span>Total Claims</span>
+                    <h3>@totalClaims</h3>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="claims-summary">
+                    <span>Pending</span>
+                    <h3>@pendingClaims</h3>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="claims-summary">
+                    <span>Approved</span>
+                    <h3>@approvedClaims</h3>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="claims-summary">
+                    <span>Rejected</span>
+                    <h3>@rejectedClaims</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="claims-panel">
+            <div class="claims-panel-header">
+                <h5>
+                    <i class="bi bi-clipboard-check me-2"></i>
+                    Claims for Found Item #@ViewBag.FoundItemId
+                </h5>
+            </div>
+
+            @if (Model.Any())
+            {
                 <div class="table-responsive">
-                    <table class="table align-middle">
+                    <table class="table claims-table">
                         <thead>
                             <tr>
-                                <th>Claim ID</th>
-                                <th>Student ID</th>
-                                <th>Message</th>
+                                <th>Claim</th>
+                                <th>Ownership Explanation</th>
                                 <th>Status</th>
                                 <th>Submitted</th>
-                                <th>Actions</th>
+                                <th>Review</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (var claim in Model)
                             {
                                 <tr>
-                                    <td class="fw-semibold">#@claim.ClaimId</td>
                                     <td>
-                                        <span class="text-muted small">@claim.UserId</span>
+                                        <span class="claim-number">#@claim.ClaimId</span>
                                     </td>
-                                    <td>@claim.Message</td>
+
+                                    <td>
+                                        <div class="claim-message">@claim.Message</div>
+                                    </td>
+
                                     <td>
                                         @if (claim.Status == "Approved")
                                         {
-                                            <span class="badge bg-success">Approved</span>
+                                            <span class="claim-status status-approved">
+                                                <i class="bi bi-check-circle me-1"></i>Approved
+                                            </span>
                                         }
                                         else if (claim.Status == "Rejected")
                                         {
-                                            <span class="badge bg-danger">Rejected</span>
+                                            <span class="claim-status status-rejected">
+                                                <i class="bi bi-x-circle me-1"></i>Rejected
+                                            </span>
                                         }
                                         else
                                         {
-                                            <span class="badge bg-warning text-dark">Pending</span>
+                                            <span class="claim-status status-pending">
+                                                <i class="bi bi-clock me-1"></i>Pending
+                                            </span>
                                         }
                                     </td>
-                                    <td>@claim.CreatedAt.ToString("dd MMM yyyy")</td>
+
+                                    <td>
+                                        @claim.CreatedAt.ToString("dd MMM yyyy")
+                                    </td>
+
                                     <td>
                                         @if (claim.Status == "Pending")
                                         {
-                                            <div class="d-flex gap-2">
+                                            <div class="d-flex flex-wrap gap-2">
                                                 <form asp-action="UpdateStatus" method="post">
                                                     @Html.AntiForgeryToken()
                                                     <input type="hidden" name="claimId" value="@claim.ClaimId" />
                                                     <input type="hidden" name="foundItemId" value="@claim.FoundItemId" />
                                                     <input type="hidden" name="status" value="Approved" />
-                                                    <button type="submit" class="btn btn-sm btn-success">
-                                                        Approve
+                                                    <button type="submit" class="btn-approve">
+                                                        <i class="bi bi-check-lg me-1"></i>Approve
                                                     </button>
                                                 </form>
 
@@ -74,8 +319,8 @@
                                                     <input type="hidden" name="claimId" value="@claim.ClaimId" />
                                                     <input type="hidden" name="foundItemId" value="@claim.FoundItemId" />
                                                     <input type="hidden" name="status" value="Rejected" />
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
-                                                        Reject
+                                                    <button type="submit" class="btn-reject">
+                                                        <i class="bi bi-x-lg me-1"></i>Reject
                                                     </button>
                                                 </form>
                                             </div>
@@ -90,18 +335,18 @@
                         </tbody>
                     </table>
                 </div>
-            </div>
+            }
+            else
+            {
+                <div class="claims-empty">
+                    <i class="bi bi-inbox"></i>
+                    <h5>No claims yet</h5>
+                    <p class="mb-0">
+                        No students have submitted ownership claims for this item.
+                    </p>
+                </div>
+            }
         </div>
-    }
-    else
-    {
-        <div class="card border-0 shadow-sm rounded-4">
-            <div class="card-body text-center py-5">
-                <h5 class="fw-semibold">No claims yet</h5>
-                <p class="text-muted mb-0">
-                    No students have submitted claims for this item.
-                </p>
-            </div>
-        </div>
-    }
-</div>
+
+    </div>
+</main>
