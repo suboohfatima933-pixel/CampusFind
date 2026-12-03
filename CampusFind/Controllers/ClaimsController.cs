@@ -27,6 +27,20 @@ namespace CampusFind.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> MyReports()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+            var items = await _foundItemRepository.GetByUserIdAsync(userId);
+            var claims = await _claimRepository.GetByOwnerIdAsync(userId);
+
+            ViewBag.ClaimsByItem = claims
+                .GroupBy(c => c.FoundItemId)
+                .ToDictionary(g => g.Key, g => g.ToList());
+
+            return View(items);
+        }
+
+        [HttpGet]
         public async Task<IActionResult> Index(int foundItemId)
         {
             var foundItem = await _foundItemRepository.GetByIdAsync(foundItemId);
@@ -46,6 +60,7 @@ namespace CampusFind.Controllers
             var claims = await _claimRepository.GetByFoundItemIdAsync(foundItemId);
 
             ViewBag.FoundItemId = foundItemId;
+            ViewBag.FoundItemName = foundItem.ItemName;
 
             return View(claims);
         }
@@ -55,9 +70,14 @@ namespace CampusFind.Controllers
         {
             var foundItem = await _foundItemRepository.GetByIdAsync(foundItemId);
 
-            if (foundItem == null)
+            if (foundItem == null || foundItem.Status != "Available")
             {
                 return NotFound();
+            }
+
+            if (foundItem.UserId == User.FindFirstValue(ClaimTypes.NameIdentifier))
+            {
+                return Forbid();
             }
 
             ViewBag.FoundItem = foundItem;
@@ -72,12 +92,14 @@ namespace CampusFind.Controllers
         {
             var foundItem = await _foundItemRepository.GetByIdAsync(claim.FoundItemId);
 
-            if (foundItem == null)
+            if (foundItem == null || foundItem.Status != "Available")
             {
                 return NotFound();
             }
 
-            if (foundItem.UserId == User.FindFirstValue(ClaimTypes.NameIdentifier))
+            var claimantId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+
+            if (foundItem.UserId == claimantId)
             {
                 ModelState.AddModelError(string.Empty, "You cannot claim an item that you reported.");
             }
@@ -88,14 +110,13 @@ namespace CampusFind.Controllers
                 return View(claim);
             }
 
-            claim.UserId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+            claim.UserId = claimantId;
             claim.Status = "Pending";
             claim.CreatedAt = DateTime.Now;
 
             await _claimRepository.AddAsync(claim);
 
-            await _hubContext.Clients
-                .User(foundItem.UserId)
+            await _hubContext.Clients.User(foundItem.UserId)
                 .SendAsync(
                     "ReceiveNotification",
                     "Someone has submitted a claim on your found item: " + foundItem.ItemName);
@@ -117,9 +138,9 @@ namespace CampusFind.Controllers
                 return NotFound();
             }
 
-            var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var ownerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            if (foundItem.UserId != currentUserId)
+            if (foundItem.UserId != ownerId)
             {
                 return Forbid();
             }
@@ -132,7 +153,7 @@ namespace CampusFind.Controllers
             var claims = await _claimRepository.GetByFoundItemIdAsync(foundItemId);
             var claim = claims.FirstOrDefault(c => c.ClaimId == claimId);
 
-            if (claim == null)
+            if (claim == null || claim.Status != "Pending")
             {
                 return NotFound();
             }
@@ -142,13 +163,28 @@ namespace CampusFind.Controllers
                 foundItemId,
                 status);
 
-            if (updated)
+            if (!updated)
             {
-                await _hubContext.Clients
-                    .User(claim.UserId)
+                return Conflict();
+            }
+
+            if (status == "Approved")
+            {
+                foundItem.Status = "Returned";
+                await _foundItemRepository.UpdateAsync(foundItem);
+            }
+
+            await _hubContext.Clients.User(claim.UserId)
+                .SendAsync(
+                    "ReceiveNotification",
+                    "Your claim for " + foundItem.ItemName + " has been " + status.ToLower() + ".");
+
+            if (status == "Approved")
+            {
+                await _hubContext.Clients.User(foundItem.UserId)
                     .SendAsync(
                         "ReceiveNotification",
-                        "Your claim for " + foundItem.ItemName + " has been " + status.ToLower() + ".");
+                        "You approved the claim for " + foundItem.ItemName + ". The item is now marked as returned.");
             }
 
             return RedirectToAction(nameof(Index), new { foundItemId });

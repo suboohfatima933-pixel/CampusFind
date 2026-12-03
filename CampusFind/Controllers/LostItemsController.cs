@@ -45,6 +45,7 @@ namespace CampusFind.Controllers
             HttpContext.Session.SetString("LastCategoryId", categoryId?.ToString() ?? "");
 
             var lostItems = await _lostItemRepository.SearchAsync(searchTerm, categoryId);
+            var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             var results = lostItems.Select(item => new
             {
@@ -55,10 +56,39 @@ namespace CampusFind.Controllers
                 item.Location,
                 LostDate = item.LostDate.ToString("dd MMM yyyy"),
                 item.ImagePath,
-                item.Status
+                item.Status,
+                IsOwner = currentUserId != null && item.UserId == currentUserId
             });
 
             return Json(results);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> MarkRecovered(int id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Challenge();
+            }
+
+            var updated = await _lostItemRepository.UpdateStatusAsync(
+                id,
+                userId,
+                "Recovered");
+
+            if (!updated)
+            {
+                TempData["ErrorMessage"] = "This report could not be updated. It may not belong to your account or may already be recovered.";
+            }
+            else
+            {
+                TempData["SuccessMessage"] = "Your lost item report has been marked as recovered.";
+            }
+
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpGet]

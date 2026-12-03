@@ -1,0 +1,175 @@
+﻿@model IEnumerable<CampusFind.Models.FoundItem>
+@using CampusFind.Models
+
+@{
+    ViewData["Title"] = "My Found Reports";
+    var claimsByItem = ViewBag.ClaimsByItem as Dictionary<int, List<ItemClaim>> ?? new Dictionary<int, List<ItemClaim>>();
+}
+
+<style>
+    .owner-page {
+        min-height: 100vh;
+        background: #f5f7fc;
+        padding: 46px 0 70px;
+    }
+
+    .owner-heading {
+        color: #19375f;
+        font-size: clamp(29px, 4vw, 38px);
+        font-weight: 800;
+    }
+
+    .owner-subtitle {
+        color: #78869a;
+    }
+
+    .owner-card {
+        height: 100%;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #e8edf5;
+        border-radius: 17px;
+        box-shadow: 0 7px 22px rgba(25,55,95,.045);
+    }
+
+    .owner-image {
+        height: 185px;
+        background: linear-gradient(135deg,#eaf1fc,#f4f7fd);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #2457a7;
+        font-size: 48px;
+        overflow: hidden;
+    }
+
+        .owner-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .owner-body {
+        padding: 22px;
+    }
+
+        .owner-body h5 {
+            color: #203653;
+            font-weight: 800;
+        }
+
+    .owner-muted {
+        color: #78869a;
+        font-size: 14px;
+    }
+
+    .owner-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 25px;
+        padding: 7px 11px;
+        background: #fff3d9;
+        color: #9b6713;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .owner-status {
+        display: inline-block;
+        border-radius: 25px;
+        padding: 7px 11px;
+        background: #e8f6ef;
+        color: #218253;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .owner-empty {
+        background: #fff;
+        border: 1px dashed #ccd7e7;
+        border-radius: 18px;
+        padding: 55px 20px;
+        text-align: center;
+        color: #78869a;
+    }
+</style>
+
+<main class="owner-page">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <span class="badge rounded-pill px-3 py-2" style="background:#e8f6ef;color:#218253;">STUDENT PORTAL</span>
+                <h1 class="owner-heading mt-3 mb-2">My Found Reports</h1>
+                <p class="owner-subtitle mb-0">Review claims submitted on the items you reported.</p>
+            </div>
+            <a asp-controller="Student" asp-action="Index" class="btn btn-outline-primary px-4">
+                <i class="bi bi-arrow-left me-2"></i>Dashboard
+            </a>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="row g-4">
+                @foreach (var item in Model)
+                {
+                    var itemClaims = claimsByItem.ContainsKey(item.FoundItemId)
+                    ? claimsByItem[item.FoundItemId]
+                    : new List<ItemClaim>();
+
+                    var pendingCount = itemClaims.Count(c => c.Status == "Pending");
+
+                    <div class="col-md-6 col-xl-4">
+                        <article class="owner-card">
+                            <div class="owner-image">
+                                @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                                {
+                                    <img src="@item.ImagePath" alt="@item.ItemName" />
+                                }
+                                else
+                                {
+                                    <i class="bi bi-box-seam"></i>
+                                }
+                            </div>
+
+                            <div class="owner-body">
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                                    <span class="owner-status">@item.Status</span>
+                                    <span class="owner-count">
+                                        <i class="bi bi-person-check"></i>@pendingCount Pending
+                                    </span>
+                                </div>
+
+                                <h5>@item.ItemName</h5>
+                                <p class="owner-muted">@item.Description</p>
+                                <div class="owner-muted mb-2">
+                                    <i class="bi bi-geo-alt me-2"></i>@item.Location
+                                </div>
+                                <div class="owner-muted">
+                                    <i class="bi bi-calendar3 me-2"></i>@item.FoundDate.ToString("dd MMM yyyy")
+                                </div>
+
+                                <a asp-controller="Claims"
+                                   asp-action="Index"
+                                   asp-route-foundItemId="@item.FoundItemId"
+                                   class="btn btn-success w-100 mt-4">
+                                    <i class="bi bi-clipboard-check me-2"></i>
+                                    Manage Claims (@itemClaims.Count)
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="owner-empty">
+                <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+                <h5 class="fw-bold">No found reports yet</h5>
+                <p class="mb-3">Found reports you create will appear here.</p>
+                <a asp-controller="FoundItems" asp-action="Create" class="btn btn-success">Report Found Item</a>
+            </div>
+        }
+    </div>
+</main>

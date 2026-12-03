@@ -130,6 +130,7 @@
         border: 1px solid #e8edf5;
         border-radius: 17px;
         color: #26364d;
+        text-decoration: none;
         transition: transform .25s, box-shadow .25s, border-color .25s;
     }
 
@@ -186,6 +187,11 @@
         color: #278454;
     }
 
+    .action-card.claims-card .action-icon {
+        background: #f0eefe;
+        color: #6653b8;
+    }
+
     .dashboard-recent {
         background: white;
         border: 1px solid #e8edf5;
@@ -197,6 +203,7 @@
         color: #2457a7;
         font-weight: 700;
         font-size: 14px;
+        text-decoration: none;
     }
 
     .dashboard-footer {
@@ -254,14 +261,22 @@
                     <a asp-controller="Student" asp-action="Index"
                        class="nav-link active">Dashboard</a>
                 </li>
+
                 <li class="nav-item">
                     <a asp-controller="LostItems" asp-action="Index"
                        class="nav-link">Lost Items</a>
                 </li>
+
                 <li class="nav-item">
                     <a asp-controller="FoundItems" asp-action="Index"
                        class="nav-link">Found Items</a>
                 </li>
+
+                <li class="nav-item">
+                    <a asp-controller="Claims" asp-action="MyReports"
+                       class="nav-link">My Found Reports</a>
+                </li>
+
                 <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
                     <form asp-controller="Account" asp-action="Logout" method="post">
                         <button type="submit" class="btn btn-outline-custom">
@@ -354,6 +369,24 @@
                         </p>
                         <span class="action-link">
                             Create Found Report
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <a asp-controller="Claims" asp-action="MyReports"
+                       class="action-card claims-card">
+                        <div class="action-icon">
+                            <i class="bi bi-clipboard-check"></i>
+                        </div>
+                        <h5>My Found Reports</h5>
+                        <p>
+                            View the items you reported as found and manage
+                            ownership claims submitted by other students.
+                        </p>
+                        <span class="action-link">
+                            Review My Reports
                             <i class="bi bi-arrow-right"></i>
                         </span>
                     </a>

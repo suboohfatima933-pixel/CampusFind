@@ -76,17 +76,30 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@9.0.0/dist/browser/signalr.min.js"></script>
+    <script src="https://unpkg.com/@@microsoft/signalr@latest/dist/browser/signalr.min.js"></script>
 
     <script>
-        if (typeof signalR !== "undefined") {
+        (function () {
+            if (typeof signalR === "undefined") {
+                console.error("SignalR library failed to load.");
+                return;
+            }
+
+            console.log("SignalR library loaded successfully.");
+
             const connection = new signalR.HubConnectionBuilder()
                 .withUrl("/notificationsHub")
                 .withAutomaticReconnect()
+                .configureLogging(signalR.LogLevel.Information)
                 .build();
 
             connection.on("ReceiveNotification", function (message) {
                 const container = document.getElementById("notificationContainer");
+
+                if (!container) {
+                    console.error("Notification container not found.");
+                    return;
+                }
 
                 const toast = document.createElement("div");
                 toast.className = "notification-toast";
@@ -119,13 +132,34 @@
                 setTimeout(function () {
                     toast.remove();
                 }, 6000);
+
+                console.log("Notification received:", message);
             });
 
-            connection.start()
-                .catch(function (error) {
+            connection.onreconnecting(function (error) {
+                console.warn("SignalR reconnecting:", error);
+            });
+
+            connection.onreconnected(function (connectionId) {
+                console.log("SignalR reconnected:", connectionId);
+            });
+
+            connection.onclose(function (error) {
+                console.error("SignalR connection closed:", error);
+            });
+
+            async function startConnection() {
+                try {
+                    await connection.start();
+                    console.log("SignalR connected successfully.");
+                } catch (error) {
                     console.error("SignalR connection error:", error);
-                });
-        }
+                    setTimeout(startConnection, 5000);
+                }
+            }
+
+            startConnection();
+        })();
     </script>
 
     @await RenderSectionAsync("Scripts", required: false)

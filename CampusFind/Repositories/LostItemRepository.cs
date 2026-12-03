@@ -67,6 +67,27 @@ namespace CampusFind.Repositories
             return rows > 0;
         }
 
+        public async Task<bool> UpdateStatusAsync(int id, string userId, string status)
+        {
+            using var connection = _connectionFactory.CreateConnection();
+
+            const string sql = @"
+                UPDATE LostItems
+                SET Status = @Status
+                WHERE LostItemId = @Id
+                AND UserId = @UserId
+                AND Status = 'Active'";
+
+            var rows = await connection.ExecuteAsync(sql, new
+            {
+                Id = id,
+                UserId = userId,
+                Status = status
+            });
+
+            return rows > 0;
+        }
+
         public async Task<bool> DeleteAsync(int id)
         {
             using var connection = _connectionFactory.CreateConnection();
@@ -78,17 +99,16 @@ namespace CampusFind.Repositories
             return rows > 0;
         }
 
-
         public async Task<IEnumerable<LostItem>> SearchAsync(string? searchTerm, int? categoryId)
         {
             using var connection = _connectionFactory.CreateConnection();
 
             const string sql = @"
-        SELECT *
-        FROM LostItems
-        WHERE (@SearchTerm IS NULL OR ItemName LIKE '%' + @SearchTerm + '%')
-        AND (@CategoryId IS NULL OR CategoryId = @CategoryId)
-        ORDER BY CreatedAt DESC";
+                SELECT *
+                FROM LostItems
+                WHERE (@SearchTerm IS NULL OR ItemName LIKE '%' + @SearchTerm + '%')
+                AND (@CategoryId IS NULL OR CategoryId = @CategoryId)
+                ORDER BY CreatedAt DESC";
 
             return await connection.QueryAsync<LostItem>(sql, new
             {
@@ -96,6 +116,5 @@ namespace CampusFind.Repositories
                 CategoryId = categoryId
             });
         }
-
     }
 }

@@ -57,6 +57,8 @@ builder.Services.AddScoped<IRepository<Category>>(sp =>
         "Categories",
         "CategoryId"));
 
+builder.Services.AddMemoryCache();
+
 builder.Services.AddDistributedMemoryCache();
 
 builder.Services.AddSession(options =>

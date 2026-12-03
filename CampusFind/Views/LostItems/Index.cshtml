@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Lost Items";
+    var currentUserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
 }
 
 <style>
@@ -71,7 +72,9 @@
         }
 
     .lost-card-top {
-        min-height: 125px;
+        height: 165px;
+        min-height: 165px;
+        overflow: hidden;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -79,6 +82,13 @@
         color: #2457a7;
         font-size: 52px;
     }
+
+        .lost-card-top img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
 
     .lost-card-body {
         padding: 23px;
@@ -88,12 +98,20 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #fff2df;
-        color: #a96816;
         padding: 6px 11px;
         border-radius: 30px;
         font-size: 12px;
         font-weight: 700;
+    }
+
+    .lost-status-active {
+        background: #fff2df;
+        color: #a96816;
+    }
+
+    .lost-status-recovered {
+        background: #e3f5eb;
+        color: #218253;
     }
 
     .lost-card h5 {
@@ -128,6 +146,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
         border-top: 1px solid #edf0f5;
         margin-top: 19px;
         padding-top: 17px;
@@ -137,6 +157,21 @@
         color: #8290a2;
         font-size: 12px;
     }
+
+    .btn-recovered {
+        background: #218253;
+        color: white;
+        border: 1px solid #218253;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+        .btn-recovered:hover {
+            background: #176941;
+            color: white;
+        }
 
     .lost-empty {
         background: white;
@@ -187,6 +222,22 @@
             }
         </div>
 
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
         <div class="lost-search-panel mb-4">
             <div class="row g-3">
                 <div class="col-md-7">
@@ -232,23 +283,31 @@
                 <div class="row g-4">
                     @foreach (var item in Model)
                     {
+                        var isOwner = currentUserId != null && item.UserId == currentUserId;
+                        var isRecovered = item.Status == "Recovered";
+
                         <div class="col-md-6 col-xl-4">
                             <article class="lost-card">
                                 <div class="lost-card-top">
-                                    <i class="bi bi-search"></i>
+                                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                                    {
+                                        <img src="@item.ImagePath" alt="@item.ItemName" />
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-search"></i>
+                                    }
                                 </div>
 
                                 <div class="lost-card-body">
-                                    <span class="lost-status">
-                                        <i class="bi bi-exclamation-circle-fill"></i>
+                                    <span class="lost-status @(isRecovered ? "lost-status-recovered" : "lost-status-active")">
+                                        <i class="bi @(isRecovered ? "bi-check-circle-fill" : "bi-exclamation-circle-fill")"></i>
                                         @item.Status
                                     </span>
 
                                     <h5>@item.ItemName</h5>
 
-                                    <p class="lost-description">
-                                        @item.Description
-                                    </p>
+                                    <p class="lost-description">@item.Description</p>
 
                                     <div class="lost-detail">
                                         <i class="bi bi-geo-alt"></i>
@@ -261,13 +320,24 @@
                                     </div>
 
                                     <div class="lost-card-footer">
-                                        <span class="lost-date">
-                                            Report #@item.LostItemId
-                                        </span>
-                                        <span class="text-muted small">
-                                            Category #@item.CategoryId
-                                        </span>
+                                        <span class="lost-date">Report #@item.LostItemId</span>
+                                        <span class="text-muted small">Category #@item.CategoryId</span>
                                     </div>
+
+                                    @if (isOwner && !isRecovered)
+                                    {
+                                        <form asp-controller="LostItems"
+                                              asp-action="MarkRecovered"
+                                              method="post"
+                                              class="mt-3">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.LostItemId" />
+                                            <button type="submit" class="btn btn-recovered w-100">
+                                                <i class="bi bi-check-circle me-1"></i>
+                                                Mark as Recovered
+                                            </button>
+                                        </form>
+                                    }
                                 </div>
                             </article>
                         </div>
@@ -279,11 +349,13 @@
                 <div class="lost-empty">
                     <i class="bi bi-search"></i>
                     <h5 class="fw-bold">No lost items yet</h5>
-                    <p class="mb-0">
-                        Newly reported lost items will appear here.
-                    </p>
+                    <p class="mb-0">Newly reported lost items will appear here.</p>
                 </div>
             }
+        </div>
+
+        <div id="antiForgeryTokenContainer" class="d-none">
+            @Html.AntiForgeryToken()
         </div>
 
     </div>
@@ -295,6 +367,8 @@
         const categoryFilter = document.getElementById("categoryFilter");
         const resultsContainer = document.getElementById("resultsContainer");
         const resultCount = document.getElementById("resultCount");
+        const currentUserId = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(currentUserId));
+        const antiForgeryToken = document.querySelector("#antiForgeryTokenContainer input[name='__RequestVerificationToken']").value;
 
         function escapeHtml(value) {
             return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -319,35 +393,53 @@
                 return;
             }
 
-            const cards = items.map(item => `
-                <div class="col-md-6 col-xl-4">
-                    <article class="lost-card">
-                        <div class="lost-card-top">
-                            <i class="bi bi-search"></i>
-                        </div>
-                        <div class="lost-card-body">
-                            <span class="lost-status">
-                                <i class="bi bi-exclamation-circle-fill"></i>
-                                ${escapeHtml(item.status)}
-                            </span>
-                            <h5>${escapeHtml(item.itemName)}</h5>
-                            <p class="lost-description">${escapeHtml(item.description)}</p>
-                            <div class="lost-detail">
-                                <i class="bi bi-geo-alt"></i>
-                                <span>${escapeHtml(item.location)}</span>
+            const cards = items.map(item => {
+                const isRecovered = item.status === "Recovered";
+                const isOwner = item.isOwner === true;
+
+                const recoveryForm = isOwner && !isRecovered
+                    ? `<form action="/LostItems/MarkRecovered" method="post" class="mt-3">
+                        <input type="hidden" name="__RequestVerificationToken" value="${escapeHtml(antiForgeryToken)}">
+                        <input type="hidden" name="id" value="${escapeHtml(item.lostItemId)}">
+                        <button type="submit" class="btn btn-recovered w-100">
+                            <i class="bi bi-check-circle me-1"></i>
+                            Mark as Recovered
+                        </button>
+                    </form>`
+                    : "";
+
+                return `
+                    <div class="col-md-6 col-xl-4">
+                        <article class="lost-card">
+                            <div class="lost-card-top">
+                                ${item.imagePath
+                                    ? `<img src="${escapeHtml(item.imagePath)}" alt="${escapeHtml(item.itemName)}">`
+                                    : '<i class="bi bi-search"></i>'}
                             </div>
-                            <div class="lost-detail">
-                                <i class="bi bi-calendar3"></i>
-                                <span>${escapeHtml(item.lostDate)}</span>
+                            <div class="lost-card-body">
+                                <span class="lost-status ${isRecovered ? "lost-status-recovered" : "lost-status-active"}">
+                                    <i class="bi ${isRecovered ? "bi-check-circle-fill" : "bi-exclamation-circle-fill"}"></i>
+                                    ${escapeHtml(item.status)}
+                                </span>
+                                <h5>${escapeHtml(item.itemName)}</h5>
+                                <p class="lost-description">${escapeHtml(item.description)}</p>
+                                <div class="lost-detail">
+                                    <i class="bi bi-geo-alt"></i>
+                                    <span>${escapeHtml(item.location)}</span>
+                                </div>
+                                <div class="lost-detail">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>${escapeHtml(item.lostDate)}</span>
+                                </div>
+                                <div class="lost-card-footer">
+                                    <span class="lost-date">Report #${escapeHtml(item.lostItemId)}</span>
+                                    <span class="text-muted small">Category #${escapeHtml(item.categoryId)}</span>
+                                </div>
+                                ${recoveryForm}
                             </div>
-                            <div class="lost-card-footer">
-                                <span class="lost-date">Report #${escapeHtml(item.lostItemId)}</span>
-                                <span class="text-muted small">Category #${escapeHtml(item.categoryId)}</span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            `).join("");
+                        </article>
+                    </div>`;
+            }).join("");
 
             resultsContainer.innerHTML = `<div class="row g-4">${cards}</div>`;
         }
