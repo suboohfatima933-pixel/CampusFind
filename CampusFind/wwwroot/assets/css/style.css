@@ -1741,3 +1741,11 @@ a {
         padding: 28px;
     }
 }
+
+
+.cf-auth-page {
+    background-color: #FFF9F1;
+    background-image: url('/assets/images/campusfind-pattern.svg');
+    background-repeat: repeat;
+    background-size: 720px 720px;
+}
