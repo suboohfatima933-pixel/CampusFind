@@ -912,3 +912,212 @@ a {
         animation-duration: .01ms !important;
     }
 }
+
+
+.cf-home .cf-section {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--cf-paper);
+    background-image:
+        radial-gradient(circle at 8% 22%, rgba(241, 111, 91, .10) 0 3px, transparent 4px),
+        radial-gradient(circle at 91% 68%, rgba(41, 35, 68, .08) 0 2px, transparent 3px),
+        radial-gradient(circle at 78% 14%, rgba(41, 35, 68, .06) 0 2px, transparent 3px);
+    background-size: 170px 170px, 125px 125px, 210px 210px;
+}
+
+.cf-home .cf-section::before {
+    content: "✳";
+    position: absolute;
+    z-index: -1;
+    top: 48px;
+    left: 3.5%;
+    color: rgba(241, 111, 91, .18);
+    font-size: 42px;
+    transform: rotate(-12deg);
+}
+
+.cf-home .cf-section::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 4%;
+    bottom: 45px;
+    width: 76px;
+    height: 76px;
+    border: 1px dashed rgba(41, 35, 68, .13);
+    border-radius: 50%;
+}
+
+.cf-mission-section {
+    position: relative;
+    overflow: hidden;
+    padding: 88px 0 96px;
+    background-color: var(--cf-paper);
+    background-image:
+        radial-gradient(circle at 5% 20%, rgba(241, 111, 91, .11) 0 3px, transparent 4px),
+        radial-gradient(circle at 94% 80%, rgba(41, 35, 68, .07) 0 2px, transparent 3px);
+    background-size: 145px 145px, 115px 115px;
+}
+
+.cf-mission-section::before {
+    content: "✦";
+    position: absolute;
+    top: 45px;
+    right: 8%;
+    color: rgba(241, 111, 91, .2);
+    font-size: 48px;
+    transform: rotate(12deg);
+}
+
+.cf-mission-heading {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 42px;
+}
+
+.cf-mission-grid {
+    position: relative;
+    z-index: 1;
+}
+
+.cf-mission-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 285px;
+    height: 100%;
+    overflow: hidden;
+    padding: 32px;
+    border: 1px solid rgba(41, 35, 68, .08);
+    border-radius: 25px;
+    background: #FFFFFF;
+    box-shadow: 0 14px 35px rgba(41, 35, 68, .045);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.cf-mission-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 42px rgba(41, 35, 68, .09);
+}
+
+.cf-mission-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 340px;
+}
+
+.cf-mission-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 17px;
+    color: var(--cf-coral);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.cf-mission-card h3 {
+    margin: 0 0 12px;
+    color: var(--cf-ink);
+    font-size: clamp(23px, 2.5vw, 29px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.12;
+}
+
+.cf-mission-card p {
+    margin: 0 0 22px;
+    color: #777184;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.cf-mission-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--cf-ink);
+    font-size: 13px;
+    font-weight: 850;
+    transition: gap .2s ease, color .2s ease;
+}
+
+.cf-mission-link:hover {
+    gap: 14px;
+    color: var(--cf-coral);
+}
+
+.cf-mission-art {
+    position: relative;
+    flex: 0 0 145px;
+    width: 145px;
+    height: 175px;
+    display: grid;
+    place-items: center;
+    border: 5px solid white;
+    border-radius: 27px;
+    transform: rotate(7deg);
+}
+
+.cf-mission-art > i {
+    color: var(--cf-ink);
+    font-size: 75px;
+}
+
+.cf-mission-art-lost {
+    background: #EDEAF5;
+}
+
+.cf-mission-art-found {
+    background: #FCE8E2;
+    transform: rotate(-7deg);
+}
+
+.cf-mini-spark {
+    position: absolute;
+    top: 8px;
+    right: 13px;
+    color: var(--cf-coral);
+    font-size: 29px;
+    font-weight: 900;
+}
+
+@media (max-width: 767px) {
+    .cf-mission-section {
+        padding: 68px 0;
+    }
+
+    .cf-mission-card {
+        min-height: 250px;
+        padding: 25px;
+    }
+
+    .cf-mission-art {
+        flex-basis: 105px;
+        width: 105px;
+        height: 135px;
+    }
+
+    .cf-mission-art > i {
+        font-size: 55px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cf-mission-card {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+    }
+
+    .cf-mission-art {
+        align-self: flex-end;
+        flex-basis: auto;
+        width: 100px;
+        height: 110px;
+        margin-bottom: 4px;
+    }
+}
