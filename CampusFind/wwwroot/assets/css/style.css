@@ -1751,3 +1751,339 @@ a {
     color: #292344;
     padding: 0 6%;
 }
+
+.cf-auth-page {
+    min-height: 100vh;
+    background-color: #FFF9F1;
+    background-image: url('/assets/images/campusfind-pattern.svg');
+    background-repeat: repeat;
+    background-size: 1000px 1000px;
+    background-position: center top;
+    color: #292344;
+    padding: 0 6%;
+}
+
+.cf-auth-topbar {
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(41, 35, 68, 0.08);
+}
+
+.cf-auth-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #292344;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+    .cf-auth-brand > span:last-child {
+        color: #F16F5B;
+    }
+
+.cf-auth-brand-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #F16F5B;
+    color: white;
+    font-size: 20px;
+    transform: rotate(-7deg);
+}
+
+.cf-auth-top-link {
+    color: #777184;
+    font-size: 14px;
+}
+
+    .cf-auth-top-link strong {
+        color: #292344;
+    }
+
+.cf-auth-main {
+    min-height: calc(100vh - 91px);
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 8%;
+    padding: 35px 0 55px;
+}
+
+.cf-auth-intro {
+    max-width: 680px;
+}
+
+.cf-auth-eyebrow,
+.cf-auth-small-label {
+    display: block;
+    color: #F16F5B;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.cf-auth-intro h1 {
+    margin: 48px 0 25px;
+    color: #292344;
+    font-size: clamp(45px, 5vw, 78px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    line-height: 1.12;
+}
+
+    .cf-auth-intro h1 span {
+        color: #F16F5B;
+    }
+
+.cf-auth-intro > p {
+    max-width: 620px;
+    color: #777184;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.cf-auth-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 48px;
+    color: #777184;
+    font-size: 15px;
+}
+
+    .cf-auth-note i {
+        color: #F16F5B;
+        font-size: 19px;
+    }
+
+.cf-auth-form-panel {
+    width: 100%;
+    max-width: 640px;
+    justify-self: end;
+    padding: 65px 62px;
+    border: 1px solid #EEE7DF;
+    border-radius: 32px;
+    background: #FFFFFF;
+    box-shadow: 0 20px 60px rgba(41, 35, 68, 0.055);
+}
+
+.cf-auth-form-heading {
+    margin-bottom: 40px;
+}
+
+    .cf-auth-form-heading h2 {
+        margin: 24px 0 10px;
+        color: #292344;
+        font-size: 36px;
+        font-weight: 900;
+        letter-spacing: -1.3px;
+    }
+
+    .cf-auth-form-heading p {
+        margin: 0;
+        color: #777184;
+        font-size: 17px;
+    }
+
+.cf-auth-field {
+    margin-bottom: 28px;
+}
+
+    .cf-auth-field label {
+        display: block;
+        margin-bottom: 12px;
+        color: #292344;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .cf-auth-field .form-control {
+        min-height: 56px;
+        padding: 14px 18px;
+        border: 1px solid #E8E0D7;
+        border-radius: 15px;
+        font-size: 16px;
+        box-shadow: none;
+    }
+
+        .cf-auth-field .form-control:focus {
+            border-color: #F16F5B;
+            box-shadow: 0 0 0 3px rgba(241, 111, 91, 0.12);
+        }
+
+.cf-auth-options {
+    margin: 32px 0;
+}
+
+    .cf-auth-options .form-check-input {
+        width: 21px;
+        height: 21px;
+        margin-top: 2px;
+        border-color: #DED9E9;
+    }
+
+        .cf-auth-options .form-check-input:checked {
+            background-color: #292344;
+            border-color: #292344;
+        }
+
+    .cf-auth-options .form-check-label {
+        margin-left: 7px;
+        color: #514B60;
+        font-size: 15px;
+    }
+
+.cf-auth-submit {
+    width: 100%;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    border: none;
+    border-radius: 999px;
+    background: #292344;
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    transition: background .2s ease, transform .2s ease;
+}
+
+    .cf-auth-submit:hover {
+        background: #F16F5B;
+        transform: translateY(-2px);
+    }
+
+.cf-auth-switch {
+    margin-top: 35px;
+    color: #777184;
+    font-size: 15px;
+    text-align: center;
+}
+
+    .cf-auth-switch a {
+        color: #292344;
+        font-weight: 800;
+    }
+
+.cf-auth-back {
+    display: block;
+    margin-top: 38px;
+    color: #777184;
+    font-size: 14px;
+    text-align: center;
+}
+
+    .cf-auth-back:hover,
+    .cf-auth-switch a:hover,
+    .cf-auth-top-link:hover {
+        color: #F16F5B;
+    }
+
+@media (max-width: 991px) {
+    .cf-auth-main {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 55px 0;
+    }
+
+    .cf-auth-intro {
+        max-width: 700px;
+    }
+
+        .cf-auth-intro h1 {
+            margin-top: 25px;
+        }
+
+    .cf-auth-form-panel {
+        max-width: 700px;
+        justify-self: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .cf-auth-page {
+        padding: 0 5%;
+    }
+
+    .cf-auth-topbar {
+        min-height: 75px;
+    }
+
+    .cf-auth-brand {
+        font-size: 20px;
+    }
+
+    .cf-auth-brand-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .cf-auth-top-link {
+        font-size: 12px;
+    }
+
+    .cf-auth-intro h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .cf-auth-intro > p {
+        font-size: 16px;
+    }
+
+    .cf-auth-form-panel {
+        padding: 35px 23px;
+        border-radius: 24px;
+    }
+
+    .cf-auth-form-heading h2 {
+        font-size: 29px;
+    }
+}
+
+.cf-auth-form-panel {
+    max-width: 640px;
+}
+
+    .cf-auth-form-panel .cf-auth-form-heading {
+        margin-bottom: 30px;
+    }
+
+    .cf-auth-form-panel .cf-auth-field {
+        margin-bottom: 20px;
+    }
+
+    .cf-auth-form-panel .cf-auth-options {
+        margin: 25px 0;
+    }
+
+    .cf-auth-form-panel .cf-auth-field select {
+        background-color: #FFFFFF;
+        color: #514B60;
+    }
+
+.cf-register-main {
+    align-items: start;
+}
+
+    .cf-register-main .cf-auth-intro {
+        align-self: start;
+        margin-top: 65px;
+    }
+
+        .cf-register-main .cf-auth-intro h1 {
+            margin-top: 35px;
+        }
+
+@media (max-width: 991px) {
+    .cf-register-main .cf-auth-intro {
+        margin-top: 0;
+    }
+}

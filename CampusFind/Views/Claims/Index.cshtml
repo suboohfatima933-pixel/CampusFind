@@ -1,4 +1,5 @@
-﻿@model IEnumerable<CampusFind.Models.ItemClaim>
+﻿
+@model IEnumerable<CampusFind.Models.ItemClaim>
 
 @{
     ViewData["Title"] = "Manage Claims";
@@ -7,69 +8,98 @@
 <style>
     .claims-page {
         min-height: 100vh;
-        background: #f5f7fc;
         padding: 48px 0 75px;
+        color: #292344;
+        background-color: #DCD8EA;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'%3E%3Cpath d='M-150 130 C40 20 180 240 370 130 S700 20 1050 150' fill='none' stroke='%23F4B9AA' stroke-width='48' stroke-linecap='round' opacity='.48'/%3E%3Cpath d='M-150 390 C40 280 180 500 370 390 S700 280 1050 410' fill='none' stroke='%23AFC4D9' stroke-width='42' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E");
+        background-size: 900px 520px;
+        background-repeat: repeat;
     }
 
     .claims-heading {
-        color: #19375f;
-        font-size: clamp(29px, 4vw, 38px);
-        font-weight: 800;
-        letter-spacing: -.7px;
+        color: #292344;
+        font-size: clamp(32px, 4vw, 43px);
+        font-weight: 850;
+        letter-spacing: -1px;
     }
 
     .claims-subtitle {
-        color: #78869a;
+        color: #686278;
         line-height: 1.7;
     }
 
     .claims-label {
         display: inline-block;
-        padding: 8px 14px;
-        background: #eaf1fc;
-        color: #2457a7;
+        padding: 9px 15px;
+        background: #FCEAE6;
+        color: #E46F5E;
         border-radius: 30px;
         font-size: 12px;
-        font-weight: 750;
-        letter-spacing: .5px;
+        font-weight: 800;
+        letter-spacing: 1px;
     }
+
+    .claims-back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 20px;
+        border: 1px solid #514665;
+        border-radius: 30px;
+        color: #514665;
+        font-weight: 700;
+        transition: .2s ease;
+    }
+
+        .claims-back-btn:hover {
+            background: #514665;
+            border-color: #514665;
+            color: #fff;
+        }
 
     .claims-summary {
-        background: white;
-        border: 1px solid #e8edf5;
-        border-radius: 16px;
-        padding: 20px;
+        background: #fff;
+        border: 1px solid rgba(41,35,68,.09);
+        border-radius: 17px;
+        padding: 22px;
         height: 100%;
+        box-shadow: 0 9px 28px rgba(41,35,68,.055);
+        transition: transform .2s ease;
     }
 
+        .claims-summary:hover {
+            transform: translateY(-3px);
+        }
+
         .claims-summary span {
-            color: #78869a;
+            color: #777286;
             font-size: 13px;
+            font-weight: 650;
         }
 
         .claims-summary h3 {
-            color: #19375f;
-            font-size: 28px;
-            font-weight: 800;
-            margin: 8px 0 0;
+            color: #292344;
+            font-size: 30px;
+            font-weight: 850;
+            margin: 9px 0 0;
         }
 
     .claims-panel {
-        background: white;
-        border: 1px solid #e8edf5;
-        border-radius: 18px;
-        box-shadow: 0 8px 25px rgba(27, 54, 91, .045);
+        background: #fff;
+        border: 1px solid rgba(41,35,68,.09);
+        border-radius: 19px;
+        box-shadow: 0 9px 28px rgba(41,35,68,.055);
         overflow: hidden;
     }
 
     .claims-panel-header {
         padding: 23px 26px;
-        border-bottom: 1px solid #edf0f5;
+        border-bottom: 1px solid #EEEAF2;
     }
 
         .claims-panel-header h5 {
-            color: #19375f;
-            font-weight: 750;
+            color: #292344;
+            font-weight: 800;
             margin: 0;
         }
 
@@ -78,111 +108,130 @@
     }
 
         .claims-table thead th {
-            background: #f8faff;
-            color: #64748b;
+            background: #F5F2F9;
+            color: #686278;
             font-size: 12px;
-            font-weight: 750;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: .4px;
-            padding: 16px;
-            border-bottom: 1px solid #e8edf5;
+            letter-spacing: .5px;
+            padding: 17px 16px;
+            border-bottom: 1px solid #E8E3EF;
             white-space: nowrap;
         }
 
         .claims-table tbody td {
-            color: #34465f;
+            color: #514B60;
             font-size: 14px;
-            padding: 18px 16px;
+            padding: 19px 16px;
             vertical-align: middle;
-            border-color: #edf0f5;
+            border-color: #EEEAF2;
+        }
+
+        .claims-table tbody tr:hover {
+            background: #FAF9FC;
         }
 
     .claim-number {
-        color: #2457a7;
-        font-weight: 800;
+        color: #514665;
+        font-weight: 850;
     }
 
     .claim-message {
         min-width: 220px;
         max-width: 380px;
         white-space: normal;
-        line-height: 1.6;
+        line-height: 1.7;
+        color: #625C75;
     }
 
     .claim-status {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
         border-radius: 30px;
         padding: 7px 12px;
         font-size: 12px;
         font-weight: 750;
+        white-space: nowrap;
     }
 
     .status-pending {
-        background: #fff3d9;
-        color: #9b6713;
+        background: #FCE9E3;
+        color: #A64F40;
     }
 
     .status-approved {
-        background: #e8f6ef;
-        color: #218253;
+        background: #E8F1E9;
+        color: #426B50;
     }
 
     .status-rejected {
-        background: #fdecec;
-        color: #bd4141;
+        background: #F8E8E9;
+        color: #A8424A;
     }
 
     .btn-approve {
-        background: #218253;
-        border: 1px solid #218253;
+        background: #514665;
+        border: 1px solid #514665;
         color: white;
-        border-radius: 8px;
-        padding: 7px 11px;
+        border-radius: 9px;
+        padding: 8px 12px;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 750;
+        transition: .2s ease;
     }
 
         .btn-approve:hover {
-            background: #17613f;
+            background: #426B50;
+            border-color: #426B50;
             color: white;
         }
 
     .btn-reject {
         background: white;
-        border: 1px solid #e3a3a3;
-        color: #bd4141;
-        border-radius: 8px;
-        padding: 7px 11px;
+        border: 1px solid #D99B9B;
+        color: #A8424A;
+        border-radius: 9px;
+        padding: 8px 12px;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 750;
+        transition: .2s ease;
     }
 
         .btn-reject:hover {
-            background: #fdecec;
-            color: #a83232;
+            background: #F8E8E9;
+            color: #92353D;
         }
 
     .claims-empty {
         padding: 65px 20px;
         text-align: center;
-        color: #78869a;
+        color: #777286;
     }
 
         .claims-empty i {
             display: block;
-            color: #9aacc5;
+            color: #827797;
             font-size: 45px;
             margin-bottom: 15px;
         }
 
         .claims-empty h5 {
-            color: #19375f;
-            font-weight: 750;
+            color: #292344;
+            font-weight: 800;
         }
 
-    @@media (max-width: 576px) {
+    @@media (max-width: 768px) {
         .claims-page {
             padding-top: 30px;
+        }
+
+        .claims-summary {
+            padding: 17px;
+        }
+
+        .claims-panel-header {
+            padding: 19px;
         }
     }
 </style>
@@ -200,7 +249,7 @@
             </div>
 
             <a asp-controller="FoundItems" asp-action="Index"
-               class="btn btn-outline-primary px-4">
+               class="btn claims-back-btn">
                 <i class="bi bi-arrow-left me-2"></i>Back to Found Items
             </a>
         </div>
@@ -279,19 +328,19 @@
                                         @if (claim.Status == "Approved")
                                         {
                                             <span class="claim-status status-approved">
-                                                <i class="bi bi-check-circle me-1"></i>Approved
+                                                <i class="bi bi-check-circle"></i>Approved
                                             </span>
                                         }
                                         else if (claim.Status == "Rejected")
                                         {
                                             <span class="claim-status status-rejected">
-                                                <i class="bi bi-x-circle me-1"></i>Rejected
+                                                <i class="bi bi-x-circle"></i>Rejected
                                             </span>
                                         }
                                         else
                                         {
                                             <span class="claim-status status-pending">
-                                                <i class="bi bi-clock me-1"></i>Pending
+                                                <i class="bi bi-clock"></i>Pending
                                             </span>
                                         }
                                     </td>

@@ -1,85 +1,268 @@
-﻿@model CampusFind.Models.LostItem
+﻿
+@model CampusFind.Models.LostItem
 
 @{
     ViewData["Title"] = "Report Lost Item";
 }
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-9 col-xl-8">
-            <div class="mb-4">
-                <span class="badge bg-primary-subtle text-primary px-3 py-2 mb-3">CAMPUSFIND</span>
-                <h2 class="fw-bold mb-2">Report a Lost Item</h2>
-                <p class="text-muted mb-0">Help the campus community find your missing belongings. Provide the details below.</p>
-            </div>
+<style>
+    .create-lost-page {
+        min-height: 100vh;
+        padding: 48px 0 75px;
+        color: #292344;
+        background-color: #DCD8EA;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'%3E%3Cpath d='M-150 130 C40 20 180 240 370 130 S700 20 1050 150' fill='none' stroke='%23F4B9AA' stroke-width='48' stroke-linecap='round' opacity='.48'/%3E%3Cpath d='M-150 390 C40 280 180 500 370 390 S700 280 1050 410' fill='none' stroke='%23AFC4D9' stroke-width='42' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E");
+        background-size: 900px 520px;
+        background-repeat: repeat;
+    }
 
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body p-4 p-md-5">
-                    <form asp-action="Create" method="post" enctype="multipart/form-data">
-                        @Html.AntiForgeryToken()
+    .create-lost-heading {
+        color: #292344;
+        font-size: clamp(30px, 4vw, 40px);
+        font-weight: 850;
+        letter-spacing: -.8px;
+    }
 
-                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    .create-lost-subtitle {
+        color: #686278;
+        line-height: 1.7;
+    }
 
-                        <h5 class="fw-semibold mb-4">Item Information</h5>
+    .create-lost-label {
+        display: inline-block;
+        padding: 9px 15px;
+        background: #FCEAE6;
+        color: #E46F5E;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
 
-                        <div class="mb-4">
-                            <label asp-for="ItemName" class="form-label fw-semibold">Item Name</label>
-                            <input asp-for="ItemName" class="form-control form-control-lg" placeholder="e.g. Black iPhone 13" />
-                            <span asp-validation-for="ItemName" class="text-danger small"></span>
-                        </div>
+    .create-lost-card {
+        background: #fff;
+        border: 1px solid rgba(41,35,68,.09);
+        border-radius: 20px;
+        box-shadow: 0 12px 32px rgba(41,35,68,.07);
+        overflow: hidden;
+    }
 
-                        <div class="mb-4">
-                            <label asp-for="CategoryId" class="form-label fw-semibold">Category</label>
-                            <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select form-select-lg">
-                                <option value="">Select an item category</option>
-                            </select>
-                            <span asp-validation-for="CategoryId" class="text-danger small"></span>
-                        </div>
+    .create-lost-card-body {
+        padding: 35px;
+    }
 
-                        <div class="mb-4">
-                            <label asp-for="Description" class="form-label fw-semibold">Description</label>
-                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe the item, its color, brand, and identifying details..."></textarea>
-                            <span asp-validation-for="Description" class="text-danger small"></span>
-                        </div>
+    .create-section-heading {
+        color: #292344;
+        font-size: 19px;
+        font-weight: 800;
+        margin-bottom: 22px;
+    }
 
-                        <hr class="my-4" />
+    .create-lost-page .form-label {
+        color: #292344;
+        font-size: 14px;
+        font-weight: 750;
+        margin-bottom: 9px;
+    }
 
-                        <h5 class="fw-semibold mb-4">Where and When?</h5>
+    .create-lost-page .form-control,
+    .create-lost-page .form-select {
+        min-height: 51px;
+        border-radius: 11px;
+        border: 1px solid #E5E1EA;
+        color: #292344;
+        background-color: #fff;
+        font-size: 15px;
+    }
 
-                        <div class="mb-4">
-                            <label asp-for="Location" class="form-label fw-semibold">Last Seen Location</label>
-                            <input asp-for="Location" class="form-control form-control-lg" placeholder="e.g. University Library, C Block, Cafeteria" />
-                            <span asp-validation-for="Location" class="text-danger small"></span>
-                        </div>
+    .create-lost-page textarea.form-control {
+        min-height: auto;
+    }
 
-                        <div class="mb-4">
-                            <label asp-for="LostDate" class="form-label fw-semibold">Date Lost</label>
-                            <input asp-for="LostDate" type="date" class="form-control form-control-lg" />
-                            <span asp-validation-for="LostDate" class="text-danger small"></span>
-                        </div>
+    .create-lost-page .form-control:focus,
+    .create-lost-page .form-select:focus {
+        border-color: #A69BBE;
+        box-shadow: 0 0 0 3px rgba(81,70,101,.10);
+    }
 
-                        <div class="mb-4">
-                            <label for="imageFile" class="form-label fw-semibold">Upload Item Image <span class="text-muted fw-normal">(Optional)</span></label>
-                            <input type="file" name="imageFile" id="imageFile" class="form-control form-control-lg" accept=".jpg,.jpeg,.png,.webp" onchange="previewItemImage(event)" />
-                            <div class="form-text">JPG, JPEG, PNG, or WEBP. Maximum size: 5 MB.</div>
-                            @Html.ValidationMessage("imageFile", new { @class = "text-danger small" })
-                            <div class="mt-3">
-                                <img id="imagePreview" src="#" alt="Selected item preview" class="img-fluid rounded-3 shadow-sm" style="display:none; max-height:220px; object-fit:contain;" />
-                            </div>
-                        </div>
+    .create-lost-page .form-text {
+        color: #827B90;
+        font-size: 12px;
+    }
 
-                        <div class="d-flex flex-column flex-sm-row justify-content-end gap-3 pt-3">
-                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">Cancel</a>
-                            <button type="submit" class="btn btn-primary btn-lg px-4">Submit Lost Report</button>
-                        </div>
-                    </form>
+    .create-lost-divider {
+        border-color: #EEEAF2;
+        opacity: 1;
+        margin: 30px 0;
+    }
+
+    .create-lost-cancel {
+        border: 1px solid #BEB6D0;
+        color: #514665;
+        border-radius: 10px;
+        font-weight: 700;
+        padding: 12px 22px;
+    }
+
+        .create-lost-cancel:hover {
+            background: #F1EEF6;
+            border-color: #514665;
+            color: #292344;
+        }
+
+    .create-lost-submit {
+        background: #514665;
+        border: 1px solid #514665;
+        color: #fff;
+        border-radius: 10px;
+        font-weight: 750;
+        padding: 12px 22px;
+        transition: .2s ease;
+    }
+
+        .create-lost-submit:hover {
+            background: #E46F5E;
+            border-color: #E46F5E;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+    .create-lost-note {
+        color: #686278;
+        font-size: 13px;
+    }
+
+    .create-lost-preview {
+        max-height: 220px;
+        object-fit: contain;
+        border: 1px solid #EEEAF2;
+        padding: 5px;
+        background: #FAF9FC;
+    }
+
+    @@media (max-width: 576px) {
+        .create-lost-page {
+            padding: 30px 0 50px;
+        }
+
+        .create-lost-card-body {
+            padding: 22px;
+        }
+    }
+</style>
+
+<main class="create-lost-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8">
+
+                <div class="mb-4">
+                    <span class="create-lost-label">CAMPUSFIND COMMUNITY</span>
+                    <h1 class="create-lost-heading mt-3 mb-2">Report a Lost Item</h1>
+                    <p class="create-lost-subtitle mb-0">
+                        Help the campus community find your missing belongings. Provide the details below.
+                    </p>
                 </div>
-            </div>
 
-            <p class="text-muted small text-center mt-4">Please provide accurate information to help others identify your item.</p>
+                <div class="create-lost-card">
+                    <div class="create-lost-card-body">
+                        <form asp-action="Create" method="post" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                            <h5 class="create-section-heading">
+                                <i class="bi bi-box-seam me-2"></i>Item Information
+                            </h5>
+
+                            <div class="mb-4">
+                                <label asp-for="ItemName" class="form-label">Item Name</label>
+                                <input asp-for="ItemName" class="form-control" placeholder="e.g. Black iPhone 13" />
+                                <span asp-validation-for="ItemName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="CategoryId" class="form-label">Category</label>
+                                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+                                    <option value="">Select an item category</option>
+                                </select>
+                                <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="Description" class="form-label">Description</label>
+                                <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe the item, its color, brand, and identifying details..."></textarea>
+                                <span asp-validation-for="Description" class="text-danger small"></span>
+                            </div>
+
+                            <hr class="create-lost-divider" />
+
+                            <h5 class="create-section-heading">
+                                <i class="bi bi-geo-alt me-2"></i>Where and When?
+                            </h5>
+
+                            <div class="mb-4">
+                                <label asp-for="Location" class="form-label">Last Seen Location</label>
+                                <input asp-for="Location" class="form-control" placeholder="e.g. University Library, C Block, Cafeteria" />
+                                <span asp-validation-for="Location" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="LostDate" class="form-label">Date Lost</label>
+                                <input asp-for="LostDate" type="date" class="form-control" />
+                                <span asp-validation-for="LostDate" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="imageFile" class="form-label">
+                                    Upload Item Image
+                                    <span class="text-muted fw-normal">(Optional)</span>
+                                </label>
+
+                                <input type="file"
+                                       name="imageFile"
+                                       id="imageFile"
+                                       class="form-control"
+                                       accept=".jpg,.jpeg,.png,.webp"
+                                       onchange="previewItemImage(event)" />
+
+                                <div class="form-text">
+                                    JPG, JPEG, PNG, or WEBP. Maximum size: 5 MB.
+                                </div>
+
+                                @Html.ValidationMessage("imageFile", new { @class = "text-danger small" })
+
+                                <div class="mt-3">
+                                    <img id="imagePreview"
+                                         src="#"
+                                         alt="Selected item preview"
+                                         class="img-fluid rounded-3 shadow-sm create-lost-preview"
+                                         style="display:none;" />
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-column flex-sm-row justify-content-end gap-3 pt-3">
+                                <a asp-action="Index" class="btn create-lost-cancel">
+                                    Cancel
+                                </a>
+
+                                <button type="submit" class="btn create-lost-submit">
+                                    <i class="bi bi-send me-2"></i>Submit Lost Report
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <p class="create-lost-note text-center mt-4">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Please provide accurate information to help others identify your item.
+                </p>
+
+            </div>
         </div>
     </div>
-</div>
+</main>
 
 <script>
     function previewItemImage(event) {

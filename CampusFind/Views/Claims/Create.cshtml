@@ -1,4 +1,5 @@
-﻿@model CampusFind.Models.ItemClaim
+﻿
+@model CampusFind.Models.ItemClaim
 
 @{
     ViewData["Title"] = "Submit a Claim";
@@ -8,8 +9,12 @@
 <style>
     .claim-page {
         min-height: 100vh;
-        background: #f5f7fc;
         padding: 48px 0 75px;
+        color: #292344;
+        background-color: #DCD8EA;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'%3E%3Cpath d='M-150 130 C40 20 180 240 370 130 S700 20 1050 150' fill='none' stroke='%23F4B9AA' stroke-width='48' stroke-linecap='round' opacity='.48'/%3E%3Cpath d='M-150 390 C40 280 180 500 370 390 S700 280 1050 410' fill='none' stroke='%23AFC4D9' stroke-width='42' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E");
+        background-size: 900px 520px;
+        background-repeat: repeat;
     }
 
     .claim-container {
@@ -18,49 +23,49 @@
     }
 
     .claim-heading {
-        color: #19375f;
-        font-size: clamp(29px, 4vw, 38px);
-        font-weight: 800;
-        letter-spacing: -.7px;
+        color: #292344;
+        font-size: clamp(30px, 4vw, 40px);
+        font-weight: 850;
+        letter-spacing: -.8px;
     }
 
     .claim-subtitle {
-        color: #78869a;
+        color: #686278;
         line-height: 1.7;
     }
 
     .claim-label {
         display: inline-block;
-        padding: 8px 14px;
-        background: #eaf1fc;
-        color: #2457a7;
+        padding: 9px 15px;
+        background: #FCEAE6;
+        color: #E46F5E;
         border-radius: 30px;
         font-size: 12px;
-        font-weight: 750;
-        letter-spacing: .5px;
+        font-weight: 800;
+        letter-spacing: 1px;
     }
 
     .claim-card {
-        background: white;
-        border: 1px solid #e8edf5;
+        background: #fff;
+        border: 1px solid rgba(41,35,68,.09);
         border-radius: 20px;
-        box-shadow: 0 10px 32px rgba(25, 55, 95, .06);
+        box-shadow: 0 10px 32px rgba(41,35,68,.07);
         overflow: hidden;
     }
 
     .claim-card-header {
         padding: 25px 35px;
-        background: linear-gradient(110deg, #19375f, #2457a7);
+        background: #514665;
         color: white;
     }
 
         .claim-card-header h5 {
-            font-weight: 750;
+            font-weight: 800;
             margin-bottom: 6px;
         }
 
         .claim-card-header p {
-            color: #dce8f8;
+            color: #E5DFEF;
             font-size: 13px;
             margin: 0;
         }
@@ -70,10 +75,10 @@
     }
 
     .claim-item {
-        border: 1px solid #e8edf5;
+        border: 1px solid #E8E3EF;
         border-radius: 16px;
         padding: 24px;
-        background: #fbfcff;
+        background: #FAF9FC;
         margin-bottom: 25px;
     }
 
@@ -83,37 +88,37 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #eaf1fc;
-        color: #2457a7;
+        background: #EEEAF5;
+        color: #514665;
         border-radius: 14px;
         font-size: 25px;
     }
 
     .claim-item h4 {
-        color: #203653;
+        color: #292344;
         font-weight: 800;
         margin: 15px 0 8px;
     }
 
     .claim-item-description {
-        color: #78869a;
+        color: #777286;
         line-height: 1.65;
         font-size: 14px;
     }
 
     .claim-detail {
-        color: #65758b;
+        color: #686278;
         font-size: 13px;
     }
 
         .claim-detail i {
-            color: #2457a7;
+            color: #827797;
             margin-right: 7px;
         }
 
     .claim-form .form-label {
-        color: #34465f;
-        font-weight: 650;
+        color: #292344;
+        font-weight: 750;
         font-size: 14px;
         margin-bottom: 9px;
     }
@@ -121,21 +126,33 @@
     .claim-form textarea {
         min-height: 150px;
         resize: vertical;
-        border: 1px solid #dce4ef;
-        border-radius: 10px;
+        border: 1px solid #E5E1EA;
+        border-radius: 11px;
         padding: 14px;
+        color: #292344;
     }
 
         .claim-form textarea:focus {
-            border-color: #2457a7;
-            box-shadow: 0 0 0 3px rgba(36, 87, 167, .10);
+            border-color: #A69BBE;
+            box-shadow: 0 0 0 3px rgba(81,70,101,.10);
         }
+
+    .claim-form .form-text {
+        color: #827B90;
+        font-size: 12px;
+    }
+
+    .claim-section-heading {
+        color: #292344;
+        font-weight: 800;
+    }
 
     .claim-tip {
         display: flex;
         gap: 12px;
-        background: #edf4ff;
-        color: #526b8e;
+        background: #F3F0F8;
+        color: #625C75;
+        border: 1px solid #E8E3EF;
         border-radius: 12px;
         padding: 15px;
         font-size: 13px;
@@ -143,36 +160,45 @@
     }
 
         .claim-tip i {
-            color: #2457a7;
+            color: #514665;
             font-size: 19px;
+            flex-shrink: 0;
         }
 
     .btn-claim-submit {
-        background: #2457a7;
-        border: 1px solid #2457a7;
+        background: #514665;
+        border: 1px solid #514665;
         color: white;
+        border-radius: 10px;
+        padding: 12px 23px;
+        font-weight: 750;
+        transition: .2s ease;
+    }
+
+        .btn-claim-submit:hover {
+            background: #E46F5E;
+            border-color: #E46F5E;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-claim-cancel {
+        border: 1px solid #BEB6D0;
+        color: #514665;
         border-radius: 10px;
         padding: 12px 23px;
         font-weight: 700;
     }
 
-        .btn-claim-submit:hover {
-            background: #193f7c;
-            color: white;
-        }
-
-    .btn-claim-cancel {
-        border: 1px solid #dce4ef;
-        color: #53647b;
-        border-radius: 10px;
-        padding: 12px 23px;
-        font-weight: 650;
-    }
-
         .btn-claim-cancel:hover {
-            background: #f3f6fa;
-            color: #19375f;
+            background: #F1EEF6;
+            border-color: #514665;
+            color: #292344;
         }
+
+    .claim-empty-alert {
+        border-radius: 12px;
+    }
 
     @@media (max-width: 576px) {
         .claim-page {
@@ -185,6 +211,10 @@
 
         .claim-card-body {
             padding: 23px;
+        }
+
+        .claim-item {
+            padding: 19px;
         }
     }
 </style>
@@ -206,7 +236,9 @@
             {
                 <div class="claim-card mb-4">
                     <div class="claim-card-header">
-                        <h5><i class="bi bi-box-seam me-2"></i>Item You're Claiming</h5>
+                        <h5>
+                            <i class="bi bi-box-seam me-2"></i>Item You're Claiming
+                        </h5>
                         <p>Review the found item information before submitting your claim.</p>
                     </div>
 
@@ -246,7 +278,7 @@
 
                 <div class="claim-card">
                     <div class="claim-card-body">
-                        <h5 class="fw-bold mb-2" style="color:#19375f;">
+                        <h5 class="claim-section-heading mb-2">
                             Your Ownership Claim
                         </h5>
                         <p class="text-muted small mb-4">
@@ -264,10 +296,13 @@
                                 <label asp-for="Message" class="form-label">
                                     Ownership Explanation
                                 </label>
+
                                 <textarea asp-for="Message"
                                           class="form-control"
                                           placeholder="Describe identifying details, where you lost the item, or anything that helps verify that it belongs to you..."></textarea>
+
                                 <span asp-validation-for="Message" class="text-danger small"></span>
+
                                 <div class="form-text">
                                     Enter between 10 and 1000 characters.
                                 </div>
@@ -298,7 +333,7 @@
             }
             else
             {
-                <div class="alert alert-warning">
+                <div class="alert alert-warning claim-empty-alert">
                     The requested found item could not be loaded.
                     <a asp-controller="FoundItems" asp-action="Index">Browse Found Items</a>
                 </div>

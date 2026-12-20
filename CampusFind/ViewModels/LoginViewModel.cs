@@ -7,6 +7,7 @@ namespace CampusFind.ViewModels
     {
         [Required]
         [EmailAddress]
+        [PucitEmail]
         public string Email { get; set; } = string.Empty;
 
         [Required]

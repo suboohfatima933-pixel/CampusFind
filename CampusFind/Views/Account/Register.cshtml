@@ -1,125 +1,124 @@
 ﻿@model CampusFind.ViewModels.RegisterViewModel
 
 @{
-    ViewData["Title"] = "Sign Up";
+    ViewData["Title"] = "Create Account";
 }
 
-<nav class="navbar">
-    <div class="container">
-        <a class="navbar-brand" asp-controller="Home" asp-action="Index">
-            <span class="brand-icon">
+<div class="cf-auth-page">
+    <div class="cf-auth-topbar">
+        <a class="cf-auth-brand" asp-controller="Home" asp-action="Index">
+            <span class="cf-auth-brand-icon">
                 <i class="bi bi-search"></i>
             </span>
-            CampusFind
+            CampusFind<span>.</span>
         </a>
 
-        <a asp-controller="Account" asp-action="Login"
-           class="btn btn-outline-custom">
-            Login
+        <a asp-controller="Account" asp-action="Login" class="cf-auth-top-link">
+            Already a member? <strong>Sign in</strong>
         </a>
     </div>
-</nav>
 
-<section class="auth-wrapper">
-    <div class="auth-card">
-        <div class="text-center mb-4">
-            <div class="feature-icon mx-auto">
-                <i class="bi bi-person-plus"></i>
-            </div>
+    <main class="cf-auth-main cf-register-main">
+        <section class="cf-auth-intro">
+            <span class="cf-auth-eyebrow">JOIN THE CAMPUSFIND COMMUNITY</span>
 
-            <h2 class="auth-heading">Create Your Account</h2>
+            <h1>Good things start with a <span>little connection.</span></h1>
 
-            <p class="text-muted">
-                Join your university's lost and found community.
+            <p>
+                Be part of a campus community where lost belongings find
+                their way home. Create your account and make a difference.
             </p>
-        </div>
 
-        <form asp-controller="Account" asp-action="Register" method="post">
+            <div class="cf-auth-note">
+                <i class="bi bi-heart-fill"></i>
+                <span>One community. A little kindness goes a long way.</span>
+            </div>
+        </section>
 
-            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-            <div class="mb-3">
-                <label asp-for="FullName" class="form-label"></label>
-                <input asp-for="FullName" class="form-control"
-                       placeholder="Enter your full name">
-                <span asp-validation-for="FullName" class="text-danger"></span>
+        <section class="cf-auth-form-panel">
+            <div class="cf-auth-form-heading">
+                <span class="cf-auth-small-label">GET STARTED</span>
+                <h2>Create your account!</h2>
+                <p>Enter your university details to join CampusFind.</p>
             </div>
 
-            <div class="mb-3">
-                <label asp-for="RollNumber" class="form-label"></label>
-                <input asp-for="RollNumber" class="form-control"
-                       placeholder="Enter your roll number">
-                <span asp-validation-for="RollNumber" class="text-danger"></span>
-            </div>
+            <form asp-controller="Account" asp-action="Register" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control"
-                       placeholder="Enter your university email">
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
+                <div class="cf-auth-field">
+                    <label asp-for="FullName"></label>
+                    <input asp-for="FullName" class="form-control"
+                           placeholder="Enter your full name" autocomplete="name">
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
 
-            <div class="mb-3">
-                <label asp-for="Department" class="form-label"></label>
-                <select asp-for="Department" class="form-select">
-                    <option value="">Select your department</option>
-                    <option value="Software Engineering">Software Engineering</option>
-                    <option value="Computer Science">Computer Science</option>
-                    <option value="Information Technology">Information Technology</option>
-                    <option value="Data Science">Data Science</option>
-                    <option value="Other">Other</option>
-                </select>
-                <span asp-validation-for="Department" class="text-danger"></span>
-            </div>
+                <div class="cf-auth-field">
+                    <label asp-for="RollNumber"></label>
+                    <input asp-for="RollNumber" class="form-control"
+                           placeholder="Enter your roll number">
+                    <span asp-validation-for="RollNumber" class="text-danger"></span>
+                </div>
 
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label"></label>
-                <input asp-for="Password" class="form-control"
-                       placeholder="Create a password">
-                <span asp-validation-for="Password" class="text-danger"></span>
-            </div>
+                <div class="cf-auth-field">
+                    <label asp-for="Email">University email</label>
+                    <input asp-for="Email" class="form-control"
+                           placeholder="name@university.edu" autocomplete="email">
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
 
-            <div class="mb-4">
-                <label asp-for="ConfirmPassword" class="form-label"></label>
-                <input asp-for="ConfirmPassword" class="form-control"
-                       placeholder="Confirm your password">
-                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-            </div>
+                <div class="cf-auth-field">
+                    <label asp-for="Department"></label>
+                    <select asp-for="Department" class="form-control">
+                        <option value="">Select your department</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <span asp-validation-for="Department" class="text-danger"></span>
+                </div>
 
-            <div class="form-check mb-4">
-                <input class="form-check-input" type="checkbox"
-                       id="terms" required>
-                <label class="form-check-label" for="terms">
-                    I agree to the terms and conditions.
-                </label>
-            </div>
+                <div class="cf-auth-field">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" class="form-control"
+                           placeholder="Create a password" autocomplete="new-password">
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
 
-            <button type="submit" class="btn btn-primary-custom w-100">
-                Create Account
-                <i class="bi bi-arrow-right ms-2"></i>
-            </button>
+                <div class="cf-auth-field">
+                    <label asp-for="ConfirmPassword"></label>
+                    <input asp-for="ConfirmPassword" class="form-control"
+                           placeholder="Confirm your password" autocomplete="new-password">
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
 
-        </form>
+                <div class="cf-auth-options">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox"
+                               id="terms" required>
+                        <label class="form-check-label" for="terms">
+                            I agree to the terms and conditions.
+                        </label>
+                    </div>
+                </div>
 
-        <div class="text-center mt-4">
-            <p class="text-muted mb-0">
+                <button type="submit" class="cf-auth-submit">
+                    Create Account <i class="bi bi-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="cf-auth-switch">
                 Already have an account?
-                <a asp-controller="Account" asp-action="Login"
-                   style="color:var(--primary);font-weight:600;">
-                    Login
-                </a>
-            </p>
-        </div>
+                <a asp-controller="Account" asp-action="Login">Sign in</a>
+            </div>
 
-        <div class="text-center mt-3">
-            <a asp-controller="Home" asp-action="Index"
-               class="text-muted small">
-                <i class="bi bi-arrow-left me-1"></i>
-                Back to Home
+            <a asp-controller="Home" asp-action="Index" class="cf-auth-back">
+                <i class="bi bi-arrow-left"></i> Back to homepage
             </a>
-        </div>
-    </div>
-</section>
+        </section>
+    </main>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

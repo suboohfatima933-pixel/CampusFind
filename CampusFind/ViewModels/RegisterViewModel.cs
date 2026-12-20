@@ -15,6 +15,7 @@ namespace CampusFind.ViewModels
 
         [Required]
         [EmailAddress]
+        [PucitEmail]
         [Display(Name = "University Email")]
         public string Email { get; set; } = string.Empty;
 
