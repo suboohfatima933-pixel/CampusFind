@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" fill="none">
+<rect width="720" height="720" fill="#FFF9F1"/>
+<g opacity=".22">
+<path d="M-110 100C-30 10 45 25 95 100s105 92 178 28 133-72 201-14 120 74 211 7" stroke="#D9D1E7" stroke-width="62" stroke-linecap="round"/>
+<path d="M-120 570c96-102 173-96 239-21s113 87 178 20 136-101 217-36 134 88 241 4" stroke="#F2B8A9" stroke-width="48" stroke-linecap="round"/>
+<path d="M170-90c-64 94-54 165 26 213s106 108 63 184-34 147 40 209 91 125 35 220" stroke="#E8DDEB" stroke-width="34" stroke-linecap="round"/>
+<path d="M610-100c-50 76-44 132 18 170s87 86 54 147" stroke="#E9A18F" stroke-width="24" stroke-linecap="round"/>
+</g>
+<g opacity=".18" fill="#292344">
+<circle cx="355" cy="352" r="3"/><circle cx="390" cy="370" r="2"/><circle cx="332" cy="394" r="2"/><circle cx="420" cy="326" r="3"/><circle cx="280" cy="330" r="2"/><circle cx="475" cy="390" r="2"/>
+</g>
+<g opacity=".2" stroke="#292344" stroke-width="3" stroke-linecap="round">
+<path d="M540 270l0 30M525 285h30M530 275l20 20M550 275l-20 20"/>
+<path d="M110 420l0 22M99 431h22M102 423l16 16M118 423l-16 16"/>
+</g>
+</svg>
