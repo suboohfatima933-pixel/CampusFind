@@ -1695,3 +1695,49 @@ a {
         font-size: 10px;
     }
 }
+
+
+/* Final homepage spacing and decorative cleanup */
+.cf-hero-photo-wrap {
+    max-width: 680px;
+    margin-inline: auto;
+}
+
+.cf-hero-photo {
+    aspect-ratio: 3 / 2;
+}
+
+.cf-mission-card {
+    display: block;
+    min-height: 245px;
+    padding: 38px;
+}
+
+.cf-mission-copy {
+    max-width: 100%;
+}
+
+.cf-mission-card h3 {
+    max-width: 420px;
+}
+
+.cf-mission-card p {
+    max-width: 480px;
+}
+
+.cf-mission-label {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 991px) {
+    .cf-hero-photo-wrap {
+        max-width: 680px;
+    }
+}
+
+@media (max-width: 767px) {
+    .cf-mission-card {
+        min-height: auto;
+        padding: 28px;
+    }
+}
