@@ -144,18 +144,49 @@
             </div>
         </section>
 
-        <section class="cf-section" id="why-campusfind">
+        <section class="cf-mission-section" id="why-campusfind">
             <div class="container">
-                <div class="cf-cta text-center">
-                    <span class="cf-section-kicker">A campus that looks out for its own</span>
-                    <h2 class="mt-3">Small acts. Big reunions.</h2>
-                    <p class="mt-3 mb-4" style="color:#655F75;">
-                        CampusFind makes it easier to report missing belongings, share found items
-                        and help fellow students get their things back.
+                <div class="cf-mission-heading text-center">
+                    <span class="cf-section-kicker">Your next move starts here</span>
+                    <h2 class="cf-section-title">What's your campus mission today?</h2>
+                    <p class="cf-section-intro">
+                        Missing something or found something? There's a simple way to make it right.
                     </p>
-                    <a asp-controller="Account" asp-action="Register" class="cf-btn-main">
-                        Join CampusFind <i class="bi bi-arrow-right"></i>
-                    </a>
+                </div>
+
+                <div class="row g-4 cf-mission-grid">
+                    <div class="col-lg-6">
+                        <article class="cf-mission-card cf-mission-lost">
+                            <div class="cf-mission-copy">
+                                <span class="cf-mission-label"><i class="bi bi-search"></i> On the lookout?</span>
+                                <h3>Something gone missing?</h3>
+                                <p>Check the latest lost-item reports. Your missing everyday essential might already be waiting to come home.</p>
+                                <a asp-controller="LostItems" asp-action="Index" class="cf-mission-link">
+                                    Search lost items <i class="bi bi-arrow-up-right"></i>
+                                </a>
+                            </div>
+                            <div class="cf-mission-art cf-mission-art-lost" aria-hidden="true">
+                                <i class="bi bi-backpack2"></i>
+                                <span class="cf-mini-spark">✳</span>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-lg-6">
+                        <article class="cf-mission-card cf-mission-found">
+                            <div class="cf-mission-copy">
+                                <span class="cf-mission-label"><i class="bi bi-heart"></i> Spotted something?</span>
+                                <h3>Found it? Be a campus hero.</h3>
+                                <p>A quick report could reunite someone with their keys, notes or favourite water bottle. It starts with you.</p>
+                                <a asp-controller="Account" asp-action="Register" class="cf-mission-link">
+                                    Report a found item <i class="bi bi-arrow-up-right"></i>
+                                </a>
+                            </div>
+                            <div class="cf-mission-art cf-mission-art-found" aria-hidden="true">
+                                <i class="bi bi-hand-thumbs-up"></i>
+                                <span class="cf-mini-spark">✦</span>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
