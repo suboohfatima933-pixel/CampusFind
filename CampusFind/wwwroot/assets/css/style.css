@@ -1567,3 +1567,131 @@ a {
         border-radius: 19px;
     }
 }
+
+
+/* CampusFind homepage visual refinement */
+.cf-home {
+    background-color: var(--cf-paper);
+    background-image: url('/assets/images/campusfind-pattern.svg');
+    background-repeat: repeat;
+    background-size: 1000px 1000px;
+    background-position: center top;
+}
+
+.cf-home .cf-nav,
+.cf-footer {
+    position: relative;
+    z-index: 2;
+}
+
+.cf-hero,
+.cf-home .cf-section,
+.cf-mission-section {
+    background: transparent;
+    background-image: none;
+}
+
+.cf-home .cf-section,
+.cf-mission-section {
+    position: relative;
+    isolation: isolate;
+}
+
+.cf-home .cf-section::before,
+.cf-home .cf-section::after,
+.cf-mission-section::before,
+.cf-mission-section::after {
+    content: none !important;
+    display: none !important;
+}
+
+.cf-hero-art {
+    display: none !important;
+}
+
+.cf-hero-photo-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 590px;
+    margin-inline: auto;
+    padding: 0;
+}
+
+.cf-hero-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 34px;
+    box-shadow: 0 24px 60px rgba(41, 35, 68, .14);
+}
+
+.cf-photo-caption {
+    position: absolute;
+    left: 22px;
+    bottom: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 17px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 999px;
+    background: rgba(41, 35, 68, .92);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 750;
+    box-shadow: 0 8px 24px rgba(41,35,68,.16);
+}
+
+.cf-photo-caption i {
+    color: var(--cf-coral);
+}
+
+.cf-home .cf-section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+}
+
+.cf-home .cf-section > .container,
+.cf-mission-section > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.cf-step,
+.cf-mission-card {
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: blur(8px);
+}
+
+.cf-step {
+    border-color: rgba(41, 35, 68, .10);
+    box-shadow: 0 12px 30px rgba(41, 35, 68, .045);
+}
+
+.cf-mission-card {
+    box-shadow: 0 14px 34px rgba(41, 35, 68, .065);
+}
+
+.cf-footer {
+    background: var(--cf-ink);
+}
+
+@media (max-width: 991px) {
+    .cf-hero-photo-wrap {
+        max-width: 620px;
+    }
+}
+
+@media (max-width: 576px) {
+    .cf-hero-photo {
+        border-radius: 23px;
+    }
+
+    .cf-photo-caption {
+        left: 12px;
+        bottom: 12px;
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+}
