@@ -1477,3 +1477,93 @@ a {
         animation: none;
     }
 }
+
+
+/* CampusFind homepage: continuous, quiet wave texture */
+.cf-home {
+    background-color: var(--cf-paper);
+    background-image: none;
+}
+
+.cf-home main {
+    background-color: var(--cf-paper);
+    background-image: url('/assets/images/campusfind-pattern.svg');
+    background-repeat: repeat;
+    background-size: 1120px 1120px;
+}
+
+.cf-home .cf-hero,
+.cf-home .cf-section,
+.cf-home .cf-mission-section {
+    background: transparent;
+}
+
+.cf-home .cf-section,
+.cf-home .cf-mission-section {
+    position: relative;
+    isolation: isolate;
+}
+
+.cf-home .cf-section::before,
+.cf-home .cf-section::after,
+.cf-home .cf-mission-section::before,
+.cf-home .cf-mission-section::after {
+    content: none;
+    display: none;
+}
+
+.cf-hero-photo-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 590px;
+    margin-left: auto;
+    padding: 10px;
+    border-radius: 38px;
+    background: rgba(255, 255, 255, .62);
+    border: 1px solid rgba(41, 35, 68, .07);
+    box-shadow: 0 24px 60px rgba(41, 35, 68, .10);
+    transform: rotate(1.5deg);
+}
+
+.cf-hero-photo-wrap::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 8% -7% -7% 8%;
+    border-radius: 42px;
+    background: #E8E2F0;
+    transform: rotate(-5deg);
+}
+
+.cf-hero-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 29px;
+}
+
+.cf-home .cf-step,
+.cf-home .cf-mission-card {
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: blur(7px);
+}
+
+@media (max-width: 991px) {
+    .cf-hero-photo-wrap {
+        margin: 12px auto 0;
+        max-width: 620px;
+    }
+}
+
+@media (max-width: 576px) {
+    .cf-hero-photo-wrap {
+        padding: 7px;
+        border-radius: 25px;
+    }
+
+    .cf-hero-photo {
+        border-radius: 19px;
+    }
+}
