@@ -28,7 +28,7 @@
                         <a class="nav-link" href="#how-it-works">How it works</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#recent-items">Community finds</a>
+                        <a class="nav-link" href="#why-campusfind">Why CampusFind</a>
                     </li>
                     <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
                         <a class="cf-nav-cta" asp-controller="Account" asp-action="Login">
@@ -144,32 +144,14 @@
             </div>
         </section>
 
-        <section class="cf-section cf-recent" id="recent-items">
-            <div class="container">
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
-                    <div>
-                        <span class="cf-section-kicker">The campus grapevine</span>
-                        <h2 class="cf-section-title mb-0">Spotted around campus.</h2>
-                        <p class="cf-section-intro mt-2 mb-0" style="margin-left:0;">
-                            Recent reports from your campus community.
-                        </p>
-                    </div>
-                    <a asp-controller="LostItems" asp-action="Index" class="cf-btn-soft">
-                        Browse reports <i class="bi bi-arrow-up-right"></i>
-                    </a>
-                </div>
-
-                @await Component.InvokeAsync("RecentItems")
-            </div>
-        </section>
-
-        <section class="cf-section">
+        <section class="cf-section" id="why-campusfind">
             <div class="container">
                 <div class="cf-cta text-center">
-                    <span class="cf-section-kicker" style="color:#5141A6;">Good things happen when we help</span>
-                    <h2 class="mt-3">Be someone's favourite notification today.</h2>
-                    <p class="mt-3 mb-4" style="color:#514A5D;">
-                        Join your campus community and help a missing belonging make its way home.
+                    <span class="cf-section-kicker">A campus that looks out for its own</span>
+                    <h2 class="mt-3">Small acts. Big reunions.</h2>
+                    <p class="mt-3 mb-4" style="color:#655F75;">
+                        CampusFind makes it easier to report missing belongings, share found items
+                        and help fellow students get their things back.
                     </p>
                     <a asp-controller="Account" asp-action="Register" class="cf-btn-main">
                         Join CampusFind <i class="bi bi-arrow-right"></i>
@@ -191,10 +173,9 @@
                     </p>
                 </div>
                 <div class="col-6 col-md-3">
-                    <h6>Explore</h6>
-                    <p><a asp-controller="LostItems" asp-action="Index">Lost items</a></p>
-                    <p><a asp-controller="FoundItems" asp-action="Index">Found items</a></p>
+                    <h6>Discover</h6>
                     <p><a href="#how-it-works">How it works</a></p>
+                    <p><a href="#why-campusfind">Why CampusFind</a></p>
                 </div>
                 <div class="col-6 col-md-3">
                     <h6>Your account</h6>
