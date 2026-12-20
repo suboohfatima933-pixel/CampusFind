@@ -1,107 +1,85 @@
 ﻿@model CampusFind.ViewModels.LoginViewModel
 
 @{
-    ViewData["Title"] = "Login";
+    ViewData["Title"] = "Sign in";
 }
 
-<nav class="navbar">
-    <div class="container">
-        <a class="navbar-brand" asp-controller="Home" asp-action="Index">
-            <span class="brand-icon">
+<div class="cf-auth-page">
+    <div class="cf-auth-topbar">
+        <a class="cf-auth-brand" asp-controller="Home" asp-action="Index">
+            <span class="cf-auth-brand-icon">
                 <i class="bi bi-search"></i>
             </span>
-            CampusFind
+            CampusFind<span>.</span>
         </a>
 
-        <a asp-controller="Account" asp-action="Register"
-           class="btn btn-outline-custom">
-            Create Account
+        <a asp-controller="Account" asp-action="Register" class="cf-auth-top-link">
+            New here? <strong>Create an account</strong>
         </a>
     </div>
-</nav>
 
-<section class="auth-wrapper">
-    <div class="auth-card">
-        <div class="text-center mb-4">
-            <div class="feature-icon mx-auto">
-                <i class="bi bi-person-circle"></i>
-            </div>
+    <main class="cf-auth-main">
+        <section class="cf-auth-intro">
+            <span class="cf-auth-eyebrow">WELCOME BACK TO CAMPUSFIND</span>
 
-            <h2 class="auth-heading">Welcome Back!</h2>
+            <h1>Your campus community is just a <span>sign in</span> away.</h1>
 
-            <p class="text-muted">
-                Login to your CampusFind account.
+            <p>
+                Looking for something you lost? Ready to help someone find
+                their belongings? Let's pick up where you left off.
             </p>
-        </div>
 
-        <form asp-controller="Account" asp-action="Login" method="post">
+            <div class="cf-auth-note">
+                <i class="bi bi-heart-fill"></i>
+                <span>Little acts of kindness bring things back together.</span>
+            </div>
+        </section>
 
-            <div asp-validation-summary="ModelOnly"
-                 class="text-danger mb-3"></div>
-
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label">
-                    University Email
-                </label>
-
-                <input asp-for="Email"
-                       class="form-control"
-                       placeholder="Enter your university email">
-
-                <span asp-validation-for="Email"
-                      class="text-danger"></span>
+        <section class="cf-auth-form-panel">
+            <div class="cf-auth-form-heading">
+                <span class="cf-auth-small-label">YOUR ACCOUNT</span>
+                <h2>Good to see you again!</h2>
+                <p>Enter your details to continue.</p>
             </div>
 
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label"></label>
+            <form asp-controller="Account" asp-action="Login" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-                <input asp-for="Password"
-                       class="form-control"
-                       placeholder="Enter your password">
-
-                <span asp-validation-for="Password"
-                      class="text-danger"></span>
-            </div>
-
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div class="form-check">
-                    <input asp-for="RememberMe"
-                           class="form-check-input">
-
-                    <label asp-for="RememberMe"
-                           class="form-check-label"></label>
+                <div class="cf-auth-field">
+                    <label asp-for="Email">University email</label>
+                    <input asp-for="Email" class="form-control" placeholder="name@university.edu" autocomplete="email">
+                    <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
 
-                <a href="#" class="small" style="color:var(--primary);">
-                    Forgot password?
-                </a>
+                <div class="cf-auth-field">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" class="form-control" placeholder="Enter your password" autocomplete="current-password">
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="cf-auth-options">
+                    <div class="form-check">
+                        <input asp-for="RememberMe" class="form-check-input">
+                        <label asp-for="RememberMe" class="form-check-label"></label>
+                    </div>
+                </div>
+
+                <button type="submit" class="cf-auth-submit">
+                    Sign in <i class="bi bi-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="cf-auth-switch">
+                Don't have an account?
+                <a asp-controller="Account" asp-action="Register">Create one</a>
             </div>
 
-            <button type="submit" class="btn btn-primary-custom w-100">
-                Login
-                <i class="bi bi-arrow-right ms-2"></i>
-            </button>
-        </form>
-
-        <div class="text-center mt-4">
-            <p class="text-muted mb-0">
-                Don't have an account?
-                <a asp-controller="Account" asp-action="Register"
-                   style="color:var(--primary);font-weight:600;">
-                    Sign Up
-                </a>
-            </p>
-        </div>
-
-        <div class="text-center mt-4">
-            <a asp-controller="Home" asp-action="Index"
-               class="text-muted small">
-                <i class="bi bi-arrow-left me-1"></i>
-                Back to Home
+            <a asp-controller="Home" asp-action="Index" class="cf-auth-back">
+                <i class="bi bi-arrow-left"></i> Back to homepage
             </a>
-        </div>
-    </div>
-</section>
+        </section>
+    </main>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

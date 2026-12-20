@@ -1742,10 +1742,12 @@ a {
     }
 }
 
-
 .cf-auth-page {
+    min-height: 100vh;
     background-color: #FFF9F1;
     background-image: url('/assets/images/campusfind-pattern.svg');
     background-repeat: repeat;
     background-size: 720px 720px;
+    color: #292344;
+    padding: 0 6%;
 }
