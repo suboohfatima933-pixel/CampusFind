@@ -1,225 +1,211 @@
-﻿@{
-    ViewData["Title"] = "Home";
+@{
+    ViewData["Title"] = "Find what's missing";
 }
 
-<nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-        <a class="navbar-brand" asp-controller="Home" asp-action="Index">
-            <span class="brand-icon">
-                <i class="bi bi-search"></i>
-            </span>
-            CampusFind
-        </a>
-
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto align-items-lg-center">
-                <li class="nav-item">
-                    <a class="nav-link active" asp-controller="Home" asp-action="Index">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#how-it-works">How It Works</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#recent-items">Recent Items</a>
-                </li>
-                <li class="nav-item ms-lg-3">
-                    <a class="btn btn-outline-custom" asp-controller="Account" asp-action="Login">Login</a>
-                </li>
-                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                    <a class="btn btn-primary-custom" asp-controller="Account" asp-action="Register">Get Started</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
-
-<section class="hero">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-7">
-                <span class="hero-label">
-                    <i class="bi bi-mortarboard me-2"></i>
-                    Your Campus Lost & Found Platform
-                </span>
-
-                <h1>
-                    Lost Something on Campus?
-                    <span class="text-warning">Let's Find It.</span>
-                </h1>
-
-                <p>
-                    CampusFind connects students who have lost belongings
-                    with those who have found them. Search, report and
-                    reunite with your missing items through one simple platform.
-                </p>
-
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a asp-controller="Account" asp-action="Login" class="btn btn-light btn-lg">
-                        <i class="bi bi-search me-2"></i>
-                        Find an Item
-                    </a>
-
-                    <a asp-controller="Account" asp-action="Register"
-                       class="btn btn-outline-light btn-lg">
-                        Report an Item
-                        <i class="bi bi-arrow-right ms-2"></i>
-                    </a>
-                </div>
-
-                <div class="mt-4">
-                    <small class="text-white-50">
-                        <i class="bi bi-shield-check me-2"></i>
-                        A centralized platform for your university community
-                    </small>
-                </div>
-            </div>
-
-            <div class="col-lg-5">
-                <div class="hero-visual text-center">
-                    <i class="bi bi-backpack3 hero-visual-icon"></i>
-                    <h4 class="text-white mt-3">
-                        Every Item Has a Way Home
-                    </h4>
-                    <p class="mb-0">
-                        Helping students reconnect with their belongings.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="section-padding" id="how-it-works">
-    <div class="container">
-        <div class="text-center">
-            <h2 class="section-heading">How CampusFind Works</h2>
-            <p class="section-subtitle">
-                Recovering lost belongings has never been easier.
-                Follow three simple steps to get started.
-            </p>
-        </div>
-
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="bi bi-pencil-square"></i>
-                    </div>
-                    <h5>1. Report an Item</h5>
-                    <p>
-                        Submit details about something you have lost
-                        or an item you have found on campus.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="bi bi-search"></i>
-                    </div>
-                    <h5>2. Search & Discover</h5>
-                    <p>
-                        Browse available reports and search for
-                        belongings using relevant item information.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="bi bi-check-circle"></i>
-                    </div>
-                    <h5>3. Reclaim Your Belongings</h5>
-                    <p>
-                        Submit a claim request and reconnect with
-                        your missing belongings.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="section-padding bg-white" id="recent-items">
-    <div class="container">
-        <div class="text-center">
-            <h2 class="section-heading">Recently Reported Items</h2>
-            <p class="section-subtitle">
-                A preview of items that have been reported by
-                students in the university community.
-            </p>
-        </div>
-
-        @await Component.InvokeAsync("RecentItems")
-
-        <div class="text-center mt-5">
-            <a asp-controller="Account" asp-action="Login" class="btn btn-primary-custom">
-                Explore Items
-                <i class="bi bi-arrow-right ms-2"></i>
+<div class="cf-home">
+    <nav class="navbar navbar-expand-lg sticky-top cf-nav">
+        <div class="container">
+            <a class="navbar-brand cf-brand" asp-controller="Home" asp-action="Index">
+                <span class="cf-brand-mark"><i class="bi bi-search-heart"></i></span>
+                CampusFind<span style="color:#FF725E;">.</span>
             </a>
-        </div>
-    </div>
-</section>
 
-<section class="section-padding">
-    <div class="container">
-        <div class="cta-section text-center">
-            <h2 class="section-heading">
-                Be Part of a Helpful Campus Community
-            </h2>
-            <p class="text-muted mt-3">
-                Join CampusFind and help make lost belongings easier to recover.
-            </p>
-            <a asp-controller="Account" asp-action="Register"
-               class="btn btn-primary-custom mt-3">
-                Create Your Account
-                <i class="bi bi-arrow-right ms-2"></i>
-            </a>
-        </div>
-    </div>
-</section>
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-<footer class="site-footer">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-md-6">
-                <h4 class="text-white">
-                    <i class="bi bi-search me-2"></i>
-                    CampusFind
-                </h4>
-                <p class="mt-3">
-                    A university-focused lost and found platform
-                    connecting students with their missing belongings.
-                </p>
-            </div>
-
-            <div class="col-md-3">
-                <h6 class="text-white">Quick Links</h6>
-                <p><a asp-controller="Home" asp-action="Index">Home</a></p>
-                <p><a asp-controller="Account" asp-action="Login">Login</a></p>
-                <p><a asp-controller="Account" asp-action="Register">Register</a></p>
-            </div>
-
-            <div class="col-md-3">
-                <h6 class="text-white">Our Purpose</h6>
-                <p>Report Lost Items</p>
-                <p>Report Found Items</p>
-                <p>Reconnect Belongings</p>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How it works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#recent-items">Community finds</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="cf-nav-cta" asp-controller="Account" asp-action="Login">
+                            Sign in <i class="bi bi-arrow-up-right"></i>
+                        </a>
+                    </li>
+                </ul>
             </div>
         </div>
+    </nav>
 
-        <div class="footer-bottom text-center">
-            <small>
-                &copy; 2026 CampusFind. All Rights Reserved.
-            </small>
+    <main>
+        <section class="cf-hero">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <span class="cf-eyebrow">
+                            <i class="bi bi-stars"></i>
+                            A little help goes a long way
+                        </span>
+
+                        <h1>
+                            Lost it?<br />
+                            <span class="cf-highlight">Let's find it.</span>
+                        </h1>
+
+                        <p class="cf-hero-copy">
+                            That water bottle. Those keys. Your favourite notebook.
+                            Campus life gets busy — we're here to help your things
+                            find their way back to you.
+                        </p>
+
+                        <div class="cf-hero-actions">
+                            <a asp-controller="LostItems" asp-action="Index" class="cf-btn-main">
+                                <i class="bi bi-search"></i>
+                                Find my stuff
+                            </a>
+                            <a asp-controller="Account" asp-action="Register" class="cf-btn-soft">
+                                <i class="bi bi-plus-circle"></i>
+                                Report an item
+                            </a>
+                        </div>
+
+                        <div class="cf-trust-line">
+                            <div class="cf-trust-dots">
+                                <span><i class="bi bi-backpack2"></i></span>
+                                <span><i class="bi bi-key"></i></span>
+                                <span><i class="bi bi-headphones"></i></span>
+                            </div>
+                            Made for campus. Powered by community.
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="cf-hero-art" aria-label="Illustration of campus belongings">
+                            <div class="cf-art-orbit"></div>
+                            <div class="cf-art-main">
+                                <i class="bi bi-backpack3"></i>
+                                <strong>Found your way.</strong>
+                            </div>
+                            <div class="cf-float-tag cf-tag-lost">
+                                <i class="bi bi-search"></i>
+                                Lost something?
+                            </div>
+                            <div class="cf-float-tag cf-tag-found">
+                                <i class="bi bi-check-circle-fill"></i>
+                                Found it!
+                            </div>
+                            <div class="cf-float-tag cf-tag-safe">
+                                <i class="bi bi-heart-fill"></i>
+                                Back where it belongs
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cf-section" id="how-it-works">
+            <div class="container">
+                <div class="text-center">
+                    <span class="cf-section-kicker">Easy as 1, 2, 3</span>
+                    <h2 class="cf-section-title">A lost thing doesn't have to stay lost.</h2>
+                    <p class="cf-section-intro">
+                        A few details can make a big difference. Here's how our campus community
+                        helps belongings find their people.
+                    </p>
+                </div>
+
+                <div class="row g-4 cf-steps">
+                    <div class="col-md-4">
+                        <article class="cf-step">
+                            <span class="cf-step-number">01</span>
+                            <h3>Put it out there</h3>
+                            <p>Lost something or picked something up? Share a quick report with the details students need.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="cf-step">
+                            <span class="cf-step-number">02</span>
+                            <h3>Look around</h3>
+                            <p>Browse reports and narrow things down by name or category. Your missing item might be here.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="cf-step">
+                            <span class="cf-step-number">03</span>
+                            <h3>Make the reunion</h3>
+                            <p>Send a claim to the person who found it and take the next step towards getting it back.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cf-section cf-recent" id="recent-items">
+            <div class="container">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                    <div>
+                        <span class="cf-section-kicker">The campus grapevine</span>
+                        <h2 class="cf-section-title mb-0">Spotted around campus.</h2>
+                        <p class="cf-section-intro mt-2 mb-0" style="margin-left:0;">
+                            Recent reports from your campus community.
+                        </p>
+                    </div>
+                    <a asp-controller="LostItems" asp-action="Index" class="cf-btn-soft">
+                        Browse reports <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+
+                @await Component.InvokeAsync("RecentItems")
+            </div>
+        </section>
+
+        <section class="cf-section">
+            <div class="container">
+                <div class="cf-cta text-center">
+                    <span class="cf-section-kicker" style="color:#5141A6;">Good things happen when we help</span>
+                    <h2 class="mt-3">Be someone's favourite notification today.</h2>
+                    <p class="mt-3 mb-4" style="color:#514A5D;">
+                        Join your campus community and help a missing belonging make its way home.
+                    </p>
+                    <a asp-controller="Account" asp-action="Register" class="cf-btn-main">
+                        Join CampusFind <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="cf-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="cf-footer-brand">
+                        <i class="bi bi-search-heart me-2" style="color:#FF725E;"></i>CampusFind.
+                    </div>
+                    <p class="mt-3" style="max-width:390px;">
+                        A friendlier way to find lost belongings and look out for one another on campus.
+                    </p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h6>Explore</h6>
+                    <p><a asp-controller="LostItems" asp-action="Index">Lost items</a></p>
+                    <p><a asp-controller="FoundItems" asp-action="Index">Found items</a></p>
+                    <p><a href="#how-it-works">How it works</a></p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h6>Your account</h6>
+                    <p><a asp-controller="Account" asp-action="Login">Sign in</a></p>
+                    <p><a asp-controller="Account" asp-action="Register">Create account</a></p>
+                </div>
+            </div>
+            <div class="cf-footer-bottom d-flex flex-column flex-sm-row justify-content-between gap-2">
+                <span>© 2026 CampusFind. Made for campus life.</span>
+                <span>Lost things. Found people. Good community.</span>
+            </div>
         </div>
-    </div>
-</footer>
+    </footer>
+</div>
