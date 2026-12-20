@@ -7,10 +7,8 @@
     --text-dark: #292344;
     --text-muted: #777287;
     --white: #FFFFFF;
-    --cf-lilac: #D9D0FF;
-    --cf-mint: #CDEEDC;
-    --cf-yellow: #FFD36E;
-    --cf-coral: #FF725E;
+    --cf-lavender: #EDEAF5;
+    --cf-coral: #F16F5B;
     --cf-ink: #292344;
     --cf-paper: #FFF9F1;
 }
@@ -404,7 +402,7 @@ a {
     width: 460px;
     height: 460px;
     border-radius: 50%;
-    background: var(--cf-lilac);
+    background: var(--cf-lavender);
     right: -160px;
     top: -190px;
     opacity: .7;
@@ -416,7 +414,7 @@ a {
     width: 170px;
     height: 170px;
     border-radius: 50%;
-    background: var(--cf-yellow);
+    background: var(--cf-coral);
     left: -90px;
     bottom: -90px;
 }
@@ -523,7 +521,7 @@ a {
 }
 
 .cf-btn-soft:hover {
-    background: var(--cf-mint);
+    background: #FFFFFF;
     color: var(--cf-ink);
     transform: translateY(-3px);
 }
@@ -647,7 +645,7 @@ a {
 }
 
 .cf-tag-found i {
-    color: #32835B;
+    color: var(--cf-coral);
 }
 
 .cf-tag-safe {
@@ -744,7 +742,7 @@ a {
 }
 
 .cf-recent {
-    background: #F0EDFF;
+    background: var(--cf-lavender);
 }
 
 .cf-recent .item-card {
@@ -766,7 +764,7 @@ a {
 
 .cf-recent .status-badge {
     background: var(--cf-mint);
-    color: #286B4A;
+    color: var(--cf-ink);
 }
 
 .cf-cta {
@@ -782,7 +780,7 @@ a {
     position: absolute;
     right: 35px;
     top: -50px;
-    color: rgba(41, 35, 68, .09);
+    color: rgba(41, 35, 68, .07);
     font-size: 230px;
     line-height: 1;
 }
@@ -834,7 +832,7 @@ a {
 }
 
 .cf-footer a:hover {
-    color: var(--cf-yellow);
+    color: var(--cf-coral);
 }
 
 .cf-footer-bottom {
