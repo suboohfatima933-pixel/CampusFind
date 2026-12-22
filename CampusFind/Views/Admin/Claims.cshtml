@@ -1,0 +1,281 @@
+﻿@model IEnumerable<CampusFind.ViewModels.AdminClaimViewModel>
+
+@{
+    ViewData["Title"] = "Manage Claims";
+}
+
+<style>
+    body {
+        background: #DCD8EA;
+    }
+
+    .admin-page {
+        padding: 35px 0 60px;
+        color: #292344;
+    }
+
+    .page-header {
+        background: #292344;
+        color: white;
+        padding: 28px 32px;
+        border-radius: 18px;
+        margin-bottom: 28px;
+    }
+
+        .page-header h2 {
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #ddd8ed;
+        }
+
+    .content-card {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(41, 35, 68, 0.08);
+    }
+
+    .table {
+        vertical-align: middle;
+        margin-bottom: 0;
+    }
+
+        .table thead th {
+            background: #514665;
+            color: white;
+            padding: 15px;
+            white-space: nowrap;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            color: #292344;
+        }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-approved {
+        background: #e8f5ec;
+        color: #267343;
+    }
+
+    .status-rejected {
+        background: #fce8e6;
+        color: #b42318;
+    }
+
+    .back-btn {
+        background: #F16F5D;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 18px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .back-btn:hover {
+            background: #dc5c4b;
+            color: white;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 45px 15px;
+        color: #716b80;
+    }
+
+        .empty-state i {
+            font-size: 42px;
+            color: #F16F5D;
+        }
+
+    .claim-message {
+        min-width: 200px;
+        max-width: 300px;
+        white-space: normal;
+    }
+
+    .claim-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+        .claim-actions form {
+            margin: 0;
+        }
+
+    .approve-btn,
+    .reject-btn {
+        border: none;
+        border-radius: 7px;
+        padding: 7px 11px;
+        color: white;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .approve-btn {
+        background: #267343;
+    }
+
+        .approve-btn:hover {
+            background: #1d5b34;
+        }
+
+    .reject-btn {
+        background: #b42318;
+    }
+
+        .reject-btn:hover {
+            background: #8f1c13;
+        }
+</style>
+
+<div class="container admin-page">
+    <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <h2><i class="bi bi-clipboard-check me-2"></i>Manage Claims</h2>
+            <p>View and manage claims submitted by students.</p>
+        </div>
+        <a asp-controller="Admin" asp-action="Index" class="back-btn">
+            <i class="bi bi-arrow-left me-2"></i>Dashboard
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="content-card">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="fw-bold mb-0">All Claims</h5>
+            <span class="text-muted">@Model.Count() total claims</span>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Found Item</th>
+                            <th>Claimant</th>
+                            <th>Claim Message</th>
+                            <th>Submitted On</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var claim in Model)
+                        {
+                            <tr>
+                                <td>#@claim.ClaimId</td>
+                                <td>
+                                    <strong>@claim.FoundItemName</strong>
+                                    <div class="small text-muted">Item ID: @claim.FoundItemId</div>
+                                </td>
+                                <td>
+                                    <strong>@claim.ClaimantName</strong>
+                                    <div class="small text-muted">@claim.ClaimantEmail</div>
+                                </td>
+                                <td>
+                                    <div class="claim-message">@claim.Message</div>
+                                </td>
+                                <td>@claim.CreatedAt.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    @{
+                                        var statusClass = claim.Status switch
+                                        {
+                                            "Approved" => "status-approved",
+                                            "Rejected" => "status-rejected",
+                                            _ => "status-pending"
+                                        };
+                                    }
+                                    <span class="status-badge @statusClass">
+                                        @claim.Status
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (claim.Status == "Pending")
+                                    {
+                                        <div class="claim-actions">
+                                            <form asp-controller="Admin"
+                                                  asp-action="UpdateClaimStatus"
+                                                  method="post"
+                                                  onsubmit="return confirm('Are you sure you want to approve this claim?');">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="claimId" value="@claim.ClaimId" />
+                                                <input type="hidden" name="foundItemId" value="@claim.FoundItemId" />
+                                                <input type="hidden" name="status" value="Approved" />
+                                                <button type="submit" class="approve-btn">
+                                                    <i class="bi bi-check-lg me-1"></i>Approve
+                                                </button>
+                                            </form>
+
+                                            <form asp-controller="Admin"
+                                                  asp-action="UpdateClaimStatus"
+                                                  method="post"
+                                                  onsubmit="return confirm('Are you sure you want to reject this claim?');">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="claimId" value="@claim.ClaimId" />
+                                                <input type="hidden" name="foundItemId" value="@claim.FoundItemId" />
+                                                <input type="hidden" name="status" value="Rejected" />
+                                                <button type="submit" class="reject-btn">
+                                                    <i class="bi bi-x-lg me-1"></i>Reject
+                                                </button>
+                                            </form>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Processed</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <i class="bi bi-inbox"></i>
+                <h5 class="mt-3 fw-bold">No Claims Yet</h5>
+                <p>Student claims will appear here when submitted.</p>
+            </div>
+        }
+    </div>
+</div>

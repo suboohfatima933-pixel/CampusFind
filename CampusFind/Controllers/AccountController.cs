@@ -34,15 +34,39 @@ namespace CampusFind.Controllers
                 return View(model);
             }
 
+            var user = await _userManager.FindByEmailAsync(model.Email);
+
+            if (user == null)
+            {
+                ModelState.AddModelError(string.Empty, "Invalid email or password.");
+                return View(model);
+            }
+
             var result = await _signInManager.PasswordSignInAsync(
-                model.Email,
+                user.UserName!,
                 model.Password,
                 model.RememberMe,
                 lockoutOnFailure: false);
 
             if (result.Succeeded)
             {
-                return RedirectToAction("Index", "Student");
+                if (await _userManager.IsInRoleAsync(user, "Admin"))
+                {
+                    return RedirectToAction("Index", "Admin");
+                }
+
+                if (await _userManager.IsInRoleAsync(user, "Student"))
+                {
+                    return RedirectToAction("Index", "Student");
+                }
+
+                await _signInManager.SignOutAsync();
+
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Your account does not have an assigned role.");
+
+                return View(model);
             }
 
             ModelState.AddModelError(string.Empty, "Invalid email or password.");
@@ -78,7 +102,21 @@ namespace CampusFind.Controllers
 
             if (result.Succeeded)
             {
-                return RedirectToAction(nameof(Login));
+                var roleResult = await _userManager.AddToRoleAsync(user, "Student");
+
+                if (roleResult.Succeeded)
+                {
+                    return RedirectToAction(nameof(Login));
+                }
+
+                await _userManager.DeleteAsync(user);
+
+                foreach (var error in roleResult.Errors)
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
+
+                return View(model);
             }
 
             foreach (var error in result.Errors)

@@ -1,0 +1,239 @@
+﻿@model List<CampusFind.ViewModels.AdminUserViewModel>
+
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<style>
+    body {
+        background: #DCD8EA;
+    }
+
+    .admin-page {
+        padding: 35px 0 60px;
+        color: #292344;
+    }
+
+    .page-header {
+        background: #292344;
+        color: white;
+        padding: 28px 32px;
+        border-radius: 18px;
+        margin-bottom: 28px;
+    }
+
+        .page-header h2 {
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #ddd8ed;
+        }
+
+    .content-card {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(41, 35, 68, 0.08);
+    }
+
+    .table {
+        vertical-align: middle;
+        margin-bottom: 0;
+    }
+
+        .table thead th {
+            background: #514665;
+            color: white;
+            padding: 15px;
+            white-space: nowrap;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            color: #292344;
+        }
+
+    .role-badge {
+        display: inline-block;
+        background: #EDE9F5;
+        color: #292344;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .search-control {
+        border: 1px solid #ddd8e8;
+        border-radius: 9px;
+        padding: 10px 13px;
+        color: #292344;
+    }
+
+        .search-control:focus {
+            border-color: #514665;
+            box-shadow: 0 0 0 3px rgba(81, 70, 101, 0.12);
+        }
+
+    .back-btn {
+        background: #F16F5D;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 18px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .back-btn:hover {
+            background: #dc5c4b;
+            color: white;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 40px 15px;
+        color: #716b80;
+    }
+
+        .empty-state i {
+            font-size: 42px;
+            color: #F16F5D;
+        }
+</style>
+
+<div class="container admin-page">
+    <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <h2><i class="bi bi-people me-2"></i>Manage Users</h2>
+            <p>View and monitor registered CampusFind accounts.</p>
+        </div>
+
+        <a asp-controller="Admin" asp-action="Index" class="back-btn">
+            <i class="bi bi-arrow-left me-2"></i>Dashboard
+        </a>
+    </div>
+
+    <div class="content-card">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <h5 class="fw-bold mb-1">Registered Users</h5>
+                <span class="text-muted small">
+                    <span id="userCount">@Model.Count</span> users found
+                </span>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <input type="text"
+                       id="userSearch"
+                       class="form-control search-control"
+                       placeholder="Search users..."
+                       style="min-width:220px;" />
+
+                <select id="roleFilter" class="form-select search-control" style="min-width:140px;">
+                    <option value="">All Roles</option>
+                    @foreach (var role in Model
+                                        .SelectMany(u => (u.Role ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
+                                        .Select(r => r.Trim())
+                                        .Where(r => !string.IsNullOrWhiteSpace(r))
+                                        .Distinct()
+                                        .OrderBy(r => r))
+                    {
+                        <option value="@role">@role</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Roll Number</th>
+                            <th>Department</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr class="user-row" data-role="@user.Role">
+                                <td class="fw-semibold">@user.FullName</td>
+                                <td>@user.Email</td>
+                                <td>@user.RollNumber</td>
+                                <td>@user.Department</td>
+                                <td>
+                                    <span class="role-badge">
+                                        @(string.IsNullOrWhiteSpace(user.Role) ? "No Role" : user.Role)
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="noResults" class="empty-state d-none">
+                <i class="bi bi-search"></i>
+                <h5 class="mt-3 fw-bold">No Matching Users</h5>
+                <p>Try changing your search or role filter.</p>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <i class="bi bi-people"></i>
+                <h5 class="mt-3 fw-bold">No Users Found</h5>
+                <p>Registered accounts will appear here.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("userSearch");
+        const roleFilter = document.getElementById("roleFilter");
+        const rows = document.querySelectorAll(".user-row");
+        const userCount = document.getElementById("userCount");
+        const noResults = document.getElementById("noResults");
+
+        function filterUsers() {
+            const searchValue = searchInput.value.toLowerCase().trim();
+            const selectedRole = roleFilter.value.toLowerCase();
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const rowText = row.textContent.toLowerCase();
+                const rowRoles = (row.dataset.role || "")
+                    .split(",")
+                    .map(role => role.trim().toLowerCase());
+
+                const matchesSearch = rowText.includes(searchValue);
+                const matchesRole = !selectedRole || rowRoles.includes(selectedRole);
+                const visible = matchesSearch && matchesRole;
+
+                row.style.display = visible ? "" : "none";
+
+                if (visible) {
+                    visibleCount++;
+                }
+            });
+
+            userCount.textContent = visibleCount;
+            noResults.classList.toggle("d-none", visibleCount !== 0);
+        }
+
+        searchInput.addEventListener("input", filterUsers);
+        roleFilter.addEventListener("change", filterUsers);
+    });
+</script>

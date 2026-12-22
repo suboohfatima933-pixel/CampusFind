@@ -1,0 +1,500 @@
+﻿@model CampusFind.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    .cf-admin {
+        min-height: 100vh;
+        color: #292344;
+        background-color: #DCD8EA;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'%3E%3Cpath d='M-150 130 C40 20 180 240 370 130 S700 20 1050 150' fill='none' stroke='%23F4B9AA' stroke-width='48' stroke-linecap='round' opacity='.48'/%3E%3Cpath d='M-150 390 C40 280 180 500 370 390 S700 280 1050 410' fill='none' stroke='%23AFC4D9' stroke-width='42' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E");
+        background-size: 900px 520px;
+    }
+
+        .cf-admin .admin-navbar {
+            background: rgba(255,255,255,.88);
+            border-bottom: 1px solid rgba(41,35,68,.09);
+            box-shadow: 0 4px 20px rgba(41,35,68,.04);
+            backdrop-filter: blur(12px);
+        }
+
+        .cf-admin .navbar-brand {
+            display: inline-flex;
+            align-items: center;
+            color: #292344;
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: -.9px;
+        }
+
+        .cf-admin .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: #F16F5D;
+            color: #fff;
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .cf-admin .nav-link {
+            color: #625D72;
+            font-weight: 650;
+            padding: 13px 15px !important;
+            transition: color .2s ease;
+        }
+
+            .cf-admin .nav-link:hover,
+            .cf-admin .nav-link.active {
+                color: #F16F5D;
+            }
+
+        .cf-admin .admin-logout {
+            border: 1px solid rgba(41,35,68,.18);
+            border-radius: 30px;
+            padding: 10px 19px;
+            color: #292344;
+            background: #fff;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+            .cf-admin .admin-logout:hover {
+                background: #292344;
+                color: #fff;
+                border-color: #292344;
+            }
+
+    .cf-admin-main {
+        min-height: calc(100vh - 150px);
+        padding: 48px 0 75px;
+    }
+
+    .cf-admin .admin-welcome {
+        position: relative;
+        overflow: hidden;
+        padding: 48px 50px;
+        border-radius: 25px;
+        color: #fff;
+        background: #514665;
+        box-shadow: 0 18px 42px rgba(65,54,88,.18);
+    }
+
+        .cf-admin .admin-welcome::before {
+            content: "";
+            position: absolute;
+            width: 390px;
+            height: 390px;
+            right: -125px;
+            top: -230px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 50%;
+            box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 75px rgba(255,255,255,.025);
+        }
+
+    .cf-admin .welcome-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 16px;
+        margin-bottom: 22px;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 30px;
+        background: rgba(255,255,255,.09);
+        color: #F7C2B8;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+    }
+
+    .cf-admin .admin-welcome h1 {
+        max-width: 760px;
+        margin-bottom: 13px;
+        color: #fff;
+        font-size: clamp(30px,4vw,43px);
+        font-weight: 850;
+        letter-spacing: -1.3px;
+        line-height: 1.18;
+    }
+
+        .cf-admin .admin-welcome h1 span {
+            color: #F47C6A;
+        }
+
+    .cf-admin .admin-welcome p {
+        max-width: 660px;
+        margin-bottom: 0;
+        color: #D9D5E5;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .cf-admin .dashboard-section {
+        margin-top: 48px;
+    }
+
+    .cf-admin .section-title {
+        margin-bottom: 7px;
+        color: #292344;
+        font-size: 26px;
+        font-weight: 850;
+        letter-spacing: -.6px;
+    }
+
+    .cf-admin .section-description {
+        margin-bottom: 23px;
+        color: #686278;
+        font-size: 14px;
+    }
+
+    .cf-admin .stat-card {
+        height: 100%;
+        padding: 26px;
+        border: 1px solid rgba(41,35,68,.09);
+        border-radius: 19px;
+        background: #fff;
+        box-shadow: 0 9px 28px rgba(41,35,68,.045);
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+        .cf-admin .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 17px 35px rgba(41,35,68,.11);
+        }
+
+    .cf-admin .stat-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 22px;
+        border-radius: 14px;
+        background: #EEEAF6;
+        color: #51466F;
+        font-size: 22px;
+    }
+
+    .cf-admin .stat-card:nth-child(2) .stat-icon {
+        background: #FCEAE6;
+        color: #E46F5E;
+    }
+
+    .cf-admin .stat-card:nth-child(3) .stat-icon {
+        background: #E8F0EC;
+        color: #527B69;
+    }
+
+    .cf-admin .stat-card:nth-child(4) .stat-icon {
+        background: #E9EDF6;
+        color: #536A91;
+    }
+
+    .cf-admin .stat-card:nth-child(5) .stat-icon {
+        background: #FFF3CD;
+        color: #856404;
+    }
+
+    .cf-admin .stat-card h3 {
+        margin-bottom: 5px;
+        color: #292344;
+        font-size: 31px;
+        font-weight: 850;
+    }
+
+    .cf-admin .stat-card p {
+        margin-bottom: 0;
+        color: #777286;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .cf-admin .admin-action {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 220px;
+        padding: 27px;
+        border: 1px solid rgba(41,35,68,.09);
+        border-radius: 19px;
+        background: #fff;
+        color: #292344;
+        text-decoration: none;
+        box-shadow: 0 9px 28px rgba(41,35,68,.045);
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+        .cf-admin .admin-action:hover {
+            transform: translateY(-5px);
+            border-color: rgba(241,111,93,.45);
+            box-shadow: 0 17px 35px rgba(41,35,68,.11);
+            color: #292344;
+        }
+
+    .cf-admin .action-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 22px;
+        border-radius: 14px;
+        background: #EEEAF6;
+        color: #51466F;
+        font-size: 22px;
+    }
+
+    .cf-admin .admin-action h5 {
+        margin-bottom: 9px;
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .cf-admin .admin-action p {
+        margin-bottom: 20px;
+        color: #777286;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .cf-admin .action-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+        color: #E66F5D;
+        font-size: 14px;
+        font-weight: 750;
+    }
+
+    .cf-admin .admin-footer {
+        padding: 28px 0;
+        background: #292344;
+        color: #D9D5E5;
+    }
+
+        .cf-admin .admin-footer strong {
+            color: #fff;
+            font-size: 19px;
+            font-weight: 850;
+        }
+
+    @@media (max-width: 991px) {
+        .cf-admin .navbar-nav {
+            padding: 12px 0;
+        }
+
+        .cf-admin .admin-logout {
+            margin-top: 8px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .cf-admin-main {
+            padding-top: 28px;
+        }
+
+        .cf-admin .admin-welcome {
+            padding: 34px 27px;
+        }
+
+        .cf-admin .dashboard-section {
+            margin-top: 36px;
+        }
+    }
+</style>
+
+<div class="cf-admin">
+    <nav class="navbar navbar-expand-lg admin-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Admin" asp-action="Index">
+                <span class="brand-icon">
+                    <i class="bi bi-search"></i>
+                </span>
+                CampusFind<span style="color:#F16F5D;">.</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#adminNavbar"
+                    aria-controls="adminNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="adminNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a asp-controller="Admin" asp-action="Index"
+                           class="nav-link active">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#management" class="nav-link">Management</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="admin-logout">
+                                <i class="bi bi-box-arrow-right me-1"></i>
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="cf-admin-main">
+        <div class="container">
+            <section class="admin-welcome">
+                <div class="welcome-label">
+                    <i class="bi bi-shield-check"></i>
+                    Administration Portal
+                </div>
+
+                <h1>Welcome, <span>Administrator!</span></h1>
+
+                <p>
+                    Manage the CampusFind platform, monitor reported belongings,
+                    review claims and keep the campus community safe.
+                </p>
+            </section>
+
+            <section class="dashboard-section">
+                <h2 class="section-title">Platform Overview</h2>
+                <p class="section-description">
+                    A quick overview of activity across CampusFind.
+                </p>
+
+                <div class="row g-4">
+                    <div class="col-sm-6 col-xl">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <h3>@Model.TotalUsers</h3>
+                            <p>Registered Users</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-xl">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-search"></i>
+                            </div>
+                            <h3>@Model.TotalLostItems</h3>
+                            <p>Lost Item Reports</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-xl">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                            <h3>@Model.TotalFoundItems</h3>
+                            <p>Found Item Reports</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-xl">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-clipboard-check"></i>
+                            </div>
+                            <h3>@Model.TotalClaims</h3>
+                            <p>Total Claims</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-xl">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="bi bi-hourglass-split"></i>
+                            </div>
+                            <h3>@Model.PendingClaims</h3>
+                            <p>Pending Claims</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-section" id="management">
+                <h2 class="section-title">Management</h2>
+                <p class="section-description">
+                    Administrative tools for managing the platform.
+                </p>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-xl-4">
+                        <a asp-controller="Admin" asp-action="Users" class="admin-action">
+                            <div class="action-icon">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <h5>Manage Users</h5>
+                            <p>View registered accounts and manage student access.</p>
+                            <span class="action-link">
+                                View and manage <i class="bi bi-arrow-right"></i>
+                            </span>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-xl-4">
+                        <a asp-controller="Admin" asp-action="LostItems" class="admin-action">
+                            <div class="action-icon">
+                                <i class="bi bi-search"></i>
+                            </div>
+                            <h5>Manage Lost Items</h5>
+                            <p>Review and manage lost-item reports submitted by students.</p>
+                            <span class="action-link">
+                                View and manage <i class="bi bi-arrow-right"></i>
+                            </span>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-xl-4">
+                        <a asp-controller="Admin" asp-action="FoundItems" class="admin-action">
+                            <div class="action-icon">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                            <h5>Manage Found Items</h5>
+                            <p>Monitor found-item reports and their current status.</p>
+                            <span class="action-link">
+                                View and manage <i class="bi bi-arrow-right"></i>
+                            </span>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-xl-4">
+                        <a asp-controller="Admin" asp-action="Claims" class="admin-action">
+                            <div class="action-icon">
+                                <i class="bi bi-clipboard-check"></i>
+                            </div>
+                            <h5>Manage Claims</h5>
+                            <p>Review and process claims submitted by students.</p>
+                            <span class="action-link">
+                                @Model.PendingClaims pending claims
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="admin-footer">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <strong>CampusFind<span style="color:#F16F5D;">.</span></strong>
+            <span>Administration Portal</span>
+        </div>
+    </footer>
+</div>

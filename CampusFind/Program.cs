@@ -74,6 +74,8 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
+await IdentitySeeder.SeedAsync(app.Services, app.Configuration);
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");

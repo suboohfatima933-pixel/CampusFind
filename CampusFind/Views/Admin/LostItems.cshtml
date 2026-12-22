@@ -1,0 +1,242 @@
+﻿@model List<CampusFind.ViewModels.AdminLostItemViewModel>
+
+@{
+    ViewData["Title"] = "Manage Lost Items";
+}
+
+<style>
+    .lost-admin-page {
+        min-height: 100vh;
+        padding: 45px 0 70px;
+        background: #DCD8EA;
+        color: #292344;
+    }
+
+        .lost-admin-page .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .lost-admin-page h2 {
+            font-weight: 850;
+            color: #292344;
+        }
+
+        .lost-admin-page .admin-table-card {
+            background: #fff;
+            border: 1px solid rgba(41,35,68,.08);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 9px 28px rgba(41,35,68,.06);
+        }
+
+        .lost-admin-page .table th {
+            color: #625D72;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .lost-admin-page .table td {
+            color: #514665;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+        .lost-admin-page .item-image {
+            width: 58px;
+            height: 58px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .lost-admin-page .status-badge {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #EEEAF6;
+            color: #514665;
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .lost-admin-page .back-btn {
+            border: 1px solid rgba(41,35,68,.2);
+            border-radius: 25px;
+            padding: 9px 17px;
+            color: #292344;
+            background: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+            .lost-admin-page .back-btn:hover {
+                background: #292344;
+                color: white;
+            }
+
+        .lost-admin-page .empty-state {
+            padding: 45px 15px;
+            text-align: center;
+            color: #777286;
+        }
+
+            .lost-admin-page .empty-state i {
+                font-size: 38px;
+                color: #A69DBB;
+            }
+
+        .lost-admin-page .action-select {
+            min-width: 115px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .lost-admin-page .action-btn {
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+
+        .lost-admin-page .action-cell {
+            min-width: 170px;
+        }
+</style>
+
+<div class="lost-admin-page">
+    <div class="container">
+        <div class="page-heading d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="text-uppercase fw-bold" style="color:#E66F5D;letter-spacing:2px;font-size:12px;">
+                    ADMINISTRATION
+                </span>
+                <h2 class="mt-2">Manage Lost Items</h2>
+                <p class="text-muted mb-0">
+                    Review and manage all lost-item reports submitted by students.
+                </p>
+            </div>
+
+            <a asp-controller="Admin" asp-action="Index" class="back-btn">
+                <i class="bi bi-arrow-left me-1"></i> Dashboard
+            </a>
+        </div>
+
+        <div class="admin-table-card">
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold mb-0">Lost Item Reports</h5>
+                <span class="badge rounded-pill px-3 py-2"
+                      style="background:#EEEAF6;color:#514665;">
+                    @Model.Count Reports
+                </span>
+            </div>
+
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Item</th>
+                                <th>Student</th>
+                                <th>Location</th>
+                                <th>Lost Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                                        {
+                                            <img src="@item.ImagePath"
+                                                 alt="@item.ItemName"
+                                                 class="item-image">
+                                        }
+                                        else
+                                        {
+                                            <div class="item-image d-flex align-items-center justify-content-center"
+                                                 style="background:#EEEAF6;color:#514665;">
+                                                <i class="bi bi-image fs-4"></i>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <strong>@item.ItemName</strong>
+                                        <div class="text-muted small">
+                                            @item.Description
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <strong>@item.StudentName</strong>
+                                        <div class="text-muted small">
+                                            @item.StudentEmail
+                                        </div>
+                                    </td>
+                                    <td>@item.Location</td>
+                                    <td>@item.LostDate.ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        <span class="status-badge">
+                                            @item.Status
+                                        </span>
+                                    </td>
+                                    <td class="action-cell">
+                                        <form asp-controller="Admin"
+                                              asp-action="UpdateLostItemStatus"
+                                              method="post"
+                                              class="d-flex gap-2 mb-2">
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden" name="id" value="@item.LostItemId" />
+
+                                            <select name="status" class="form-select form-select-sm action-select">
+                                                <option value="Active" selected="@(item.Status == "Active")">Active</option>
+                                                <option value="Recovered" selected="@(item.Status == "Recovered")">Recovered</option>
+                                            </select>
+
+                                            <button type="submit" class="btn btn-primary btn-sm action-btn">
+                                                Update
+                                            </button>
+                                        </form>
+
+                                        <form asp-controller="Admin"
+                                              asp-action="DeleteLostItem"
+                                              method="post"
+                                              onsubmit="return confirm('Are you sure you want to delete this lost item?');">
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden" name="id" value="@item.LostItemId" />
+
+                                            <button type="submit" class="btn btn-danger btn-sm action-btn w-100">
+                                                <i class="bi bi-trash me-1"></i> Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="bi bi-search d-block mb-3"></i>
+                    <h5 class="fw-bold">No lost-item reports found</h5>
+                    <p class="mb-0">There are currently no reports to display.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
